@@ -1,0 +1,265 @@
+/**
+ * Admin styles for ALMGR assets
+ *
+ * Loaded only on ALMGR admin pages (asset edit, list, taxonomies, custom pages).
+ *
+ * @package AssetLendingManager
+ */
+
+/* Asset list table enhancements */
+.post-type-almgr_asset .wp-list-table .column-thumbnail {
+	width: 80px;
+}
+
+.post-type-almgr_asset .wp-list-table .column-thumbnail img {
+	max-width: 60px;
+	height: auto;
+	border-radius: 4px;
+	border: 1px solid #ddd;
+}
+
+/* Asset edit page enhancements */
+.post-type-almgr_asset #poststuff .inside {
+	margin: 0;
+	padding: 12px;
+}
+
+.post-type-almgr_asset .acf-field {
+	padding: 15px 12px !important;
+}
+
+/* Taxonomy term page */
+.taxonomy-almgr_structure .term-description-wrap,
+.taxonomy-almgr_type .term-description-wrap,
+.taxonomy-almgr_state .term-description-wrap,
+.taxonomy-almgr_level .term-description-wrap {
+	max-width: 600px;
+}
+
+/* ALMGR custom admin pages styling */
+.almgr-admin-page {
+	background: #fff;
+	padding: 20px;
+	margin: 20px 0;
+	border: 1px solid #ccd0d4;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.almgr-admin-page h2 {
+	margin-top: 0;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #ddd;
+}
+
+/* ACF field groups styling */
+.acf-field-group .acf-field {
+	border-top: 1px solid #eeeeee;
+}
+
+.acf-field-group .acf-label label {
+	font-weight: 600;
+	color: #23282d;
+}
+
+/* Asset thumbnail in metabox */
+#postimagediv .inside img {
+	max-width: 100%;
+	height: auto;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+}
+
+/* Quick edit enhancements */
+.inline-edit-col-left,
+.inline-edit-col-right {
+	vertical-align: top;
+}
+
+/* Toolbar button styles */
+.almgr-toolbar-button {
+	margin: 2px 0 0 4px;
+	padding: 3px 10px;
+	font-size: 13px;
+	line-height: 26px;
+	height: 28px;
+	cursor: pointer;
+	border: 1px solid #0071a1;
+	background: #0073aa;
+	color: #fff;
+	text-decoration: none;
+	border-radius: 3px;
+}
+
+.almgr-toolbar-button:hover {
+	background: #005a87;
+	border-color: #005a87;
+	color: #fff;
+}
+
+/* Notice styles for ALMGR pages */
+.almgr-notice {
+	margin: 15px 0;
+	padding: 12px;
+	border-left: 4px solid;
+	background: #fff;
+}
+
+.almgr-notice.success {
+	border-left-color: #46b450;
+	background: #ecf7ed;
+}
+
+.almgr-notice.error {
+	border-left-color: #dc3232;
+	background: #fef7f7;
+}
+
+.almgr-notice.warning {
+	border-left-color: #ffba00;
+	background: #fff8e5;
+}
+
+/* Loading spinner */
+.almgr-spinner {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	border: 3px solid rgba(0, 0, 0, 0.1);
+	border-radius: 50%;
+	border-top-color: #0073aa;
+	animation: almgr-spin 0.8s linear infinite;
+}
+
+@keyframes almgr-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* Settings page — template accordion */
+.almgr-settings-template-section {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	margin-bottom: 12px;
+	background: #fff;
+}
+
+.almgr-settings-template-summary {
+	padding: 12px 16px;
+	cursor: pointer;
+	list-style: none;
+	user-select: none;
+	border-bottom: 1px solid transparent;
+}
+
+.almgr-settings-template-section[open] > .almgr-settings-template-summary {
+	border-bottom-color: #dcdcde;
+	background: #f6f7f7;
+}
+
+.almgr-settings-template-section > .form-table {
+	margin: 0;
+	padding: 0 16px;
+}
+
+.almgr-settings-template-section > .form-table th {
+	width: 120px;
+}
+
+/* Settings page — administrator-only field badge */
+.almgr-badge-admin {
+	display: inline-block;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+	padding: 2px 5px;
+	margin-left: 4px;
+	border-radius: 3px;
+	background: #2271b1;
+	color: #fff;
+	vertical-align: middle;
+	cursor: default;
+}
+
+/* Responsive adjustments */
+@media (max-width: 782px) {
+	.post-type-almgr_asset .wp-list-table .column-thumbnail {
+		display: none;
+	}
+}
+
+/* ---------------------------------------------------------------
+	About page
+	--------------------------------------------------------------- */
+.almgr-about {
+	max-width: 680px;
+	padding: 24px 28px;
+}
+
+.almgr-about__header {
+	display:     flex;
+	align-items: flex-start;
+	gap:         20px;
+	margin-bottom: 16px;
+}
+
+.almgr-about__logo {
+	width:      80px;
+	height:     80px;
+	object-fit: contain;
+	flex-shrink: 0;
+}
+
+.almgr-about__intro h1,
+.almgr-about__name {
+	margin:      0 0 6px;
+	font-size:   1.4em;
+	font-weight: 600;
+	line-height: 1.3;
+	color:       #1d2327;
+}
+
+.almgr-about__intro p {
+	margin:    0;
+	color:     #50575e;
+	font-size: 13px;
+}
+
+.almgr-about__meta {
+	display:   flex;
+	flex-wrap: wrap;
+	gap:       6px 0;
+	align-items: center;
+	color:     #646970;
+	font-size: 12px;
+	margin:    0 0 16px;
+}
+
+.almgr-about__sep {
+	margin: 0 8px;
+	color:  #c3c4c7;
+}
+
+.almgr-about__links {
+	display:   flex;
+	flex-wrap: wrap;
+	gap:       8px;
+	margin:    0 0 4px;
+}
+
+.almgr-about__divider {
+	border:     none;
+	border-top: 1px solid #dcdcde;
+	margin:     20px 0;
+}
+
+.almgr-about__shortcodes code {
+	background: #f6f7f7;
+	padding:    2px 6px;
+	border-radius: 3px;
+	font-size:  12px;
+}
+
+@media (max-width: 600px) {
+	.almgr-about__header {
+		flex-direction: column;
+	}
+}
