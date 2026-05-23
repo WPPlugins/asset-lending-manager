@@ -4,9 +4,9 @@ Author URI: https://www.claudiobattaglino.it/
 Author: IoClaudio
 Tags: asset management, loans, library, equipment, organization
 Requires at least: 6.2
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,6 +127,11 @@ On classic themes, basic setup only requires installing the plugin and activatin
 == Changelog ==
 
 For full release notes see `CHANGELOG.md`.
+
+= 0.2.3 =
+* Fixed: Checked compatibility with WordPress 7.0: No intervention required.
+* Fixed: corrected minor typos in release documentation.
+* Fixed: small admin CSS compatibility adjustment.
 
 = 0.2.2 =
 * Security: migrated REST API to native WordPress REST API routes; removed custom authentication logic (`wp_authenticate()`).
