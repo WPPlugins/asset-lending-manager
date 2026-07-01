@@ -19,8 +19,9 @@ defined( 'ABSPATH' ) || exit;
 $almgr_active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'frontend'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin tab navigation; no state change occurs.
 $almgr_saved      = isset( $_GET['saved'] ) && '1' === sanitize_key( wp_unslash( $_GET['saved'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only status flag set by redirect after save; no state change occurs.
 
-$almgr_settings = new ALMGR_Settings_Manager();
-$almgr_is_admin = current_user_can( 'manage_options' );
+$almgr_settings       = new ALMGR_Settings_Manager();
+$almgr_is_admin       = current_user_can( 'manage_options' );
+$almgr_is_block_theme = wp_is_block_theme();
 
 $almgr_tabs = array(
 	'frontend'      => __( 'Frontend', 'asset-lending-manager' ),
@@ -29,7 +30,7 @@ $almgr_tabs = array(
 	'templates'     => __( 'Email Templates', 'asset-lending-manager' ),
 	'loans'         => __( 'Loan Rules', 'asset-lending-manager' ),
 	'direct_assign' => __( 'Direct Assignment', 'asset-lending-manager' ),
-	'workflow'      => __( 'Workflow', 'asset-lending-manager' ),
+	'workflow'      => __( 'Automations', 'asset-lending-manager' ),
 	'logging'       => __( 'Logging', 'asset-lending-manager' ),
 	'asset'         => __( 'Advanced Settings', 'asset-lending-manager' ),
 	'rest_api'      => __( 'REST API', 'asset-lending-manager' ),
@@ -49,6 +50,7 @@ $almgr_email_type_labels = array(
 	'canceled'                    => __( 'Request canceled', 'asset-lending-manager' ),
 	'direct_assign'               => __( 'Direct assignment — to assignee', 'asset-lending-manager' ),
 	'direct_assign_to_prev_owner' => __( 'Direct assignment — to previous owner', 'asset-lending-manager' ),
+	'contact_message'             => __( 'Contact current owner — to recipient', 'asset-lending-manager' ),
 );
 
 // Available placeholders per template type.
@@ -60,6 +62,7 @@ $almgr_placeholders = array(
 	'canceled'                    => '{ASSET_TITLE}, {ASSET_URL}, {REQUESTER_NAME}',
 	'direct_assign'               => '{ASSET_TITLE}, {ASSET_URL}, {ASSIGNEE_NAME}, {ACTOR_NAME}, {REASON}',
 	'direct_assign_to_prev_owner' => '{ASSET_TITLE}, {ASSET_URL}, {PREV_OWNER_NAME}, {ASSIGNEE_NAME}, {ACTOR_NAME}, {REASON}',
+	'contact_message'             => '{SENDER_NAME}, {ASSET_TITLE}, {ASSET_URL}, {MESSAGE}',
 );
 
 $almgr_loan_request_operator_mode = sanitize_key( (string) $almgr_settings->get( 'notifications.loan_request_operator_mode', 'no_owner' ) );
@@ -142,7 +145,7 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 				<tr>
 					<th scope="row">
 						<label for="almgr_email_system_email">
-							<?php esc_html_e( 'System email', 'asset-lending-manager' ); ?>
+							<?php esc_html_e( 'Supervision email', 'asset-lending-manager' ); ?>
 							<span class="almgr-badge-admin" title="<?php esc_attr_e( 'Administrator only', 'asset-lending-manager' ); ?>">A</span>
 						</label>
 					</th>
@@ -156,13 +159,13 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 							<?php disabled( ! $almgr_is_admin ); ?>
 						>
 						<p class="description">
-							<?php esc_html_e( 'Optional additional recipient for every loan request submission (with or without current owner). Leave empty to disable.', 'asset-lending-manager' ); ?>
+							<?php esc_html_e( 'Additional address that receives a copy of every loan request. Leave empty to disable.', 'asset-lending-manager' ); ?>
 						</p>
 					</td>
 				</tr>
 			</table>
 
-			<h2><?php esc_html_e( 'Notification Toggles', 'asset-lending-manager' ); ?></h2>
+			<h2><?php esc_html_e( 'Notifications', 'asset-lending-manager' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row">
@@ -226,7 +229,7 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 							</option>
 						</select>
 						<p class="description">
-							<?php esc_html_e( 'Controls additional notifications to users with role "almgr_operator". Duplicate email addresses are automatically de-duplicated.', 'asset-lending-manager' ); ?>
+							<?php esc_html_e( 'Controls whether operators receive an additional notification for each loan request submitted.', 'asset-lending-manager' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -245,17 +248,61 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Loan confirmation', 'asset-lending-manager' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Direct assignment', 'asset-lending-manager' ); ?></th>
 					<td>
 						<label>
 							<input
 								type="checkbox"
-								name="almgr_notifications_loan_confirmation"
+								name="almgr_notifications_direct_assign"
 								value="1"
-								<?php checked( $almgr_settings->get( 'notifications.loan_confirmation' ) ); ?>
+								<?php checked( $almgr_settings->get( 'notifications.direct_assign' ) ); ?>
 							>
-							<?php esc_html_e( 'Send confirmation email when a loan is confirmed (if/when the feature is introduced)', 'asset-lending-manager' ); ?>
+							<?php esc_html_e( 'Send a notification email to the assignee (and to the previous owner, if any) when an operator directly assigns an asset', 'asset-lending-manager' ); ?>
 						</label>
+					</td>
+				</tr>
+			</table>
+
+			<h2><?php esc_html_e( 'Contact current owner', 'asset-lending-manager' ); ?></h2>
+			<p class="description">
+				<?php esc_html_e( 'Settings for the "Contact current owner" form on the asset detail page. Messages are delivered by email; the plugin stores no record of them.', 'asset-lending-manager' ); ?>
+			</p>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row">
+						<?php esc_html_e( 'Enable contact form', 'asset-lending-manager' ); ?>
+					</th>
+					<td>
+						<label>
+							<input
+								type="checkbox"
+								name="almgr_contact_form_enabled"
+								value="1"
+								<?php checked( $almgr_settings->get( 'contact_form.enabled', true ) ); ?>
+							>
+							<?php esc_html_e( 'Allow logged-in users to send a message to the current owner or, when unassigned, to all operators', 'asset-lending-manager' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<label for="almgr_contact_form_max_length">
+							<?php esc_html_e( 'Max message length', 'asset-lending-manager' ); ?>
+						</label>
+					</th>
+					<td>
+						<input
+							type="number"
+							id="almgr_contact_form_max_length"
+							name="almgr_contact_form_max_length"
+							value="<?php echo esc_attr( $almgr_settings->get( 'contact_form.max_message_length', 500 ) ); ?>"
+							min="50"
+							max="2000"
+							class="small-text"
+						>
+						<p class="description">
+							<?php esc_html_e( 'Maximum number of characters allowed in the contact message. Minimum 50, maximum 2000. Default: 500.', 'asset-lending-manager' ); ?>
+						</p>
 					</td>
 				</tr>
 			</table>
@@ -455,13 +502,35 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 						</p>
 					</td>
 				</tr>
+				<tr>
+					<th scope="row">
+						<label for="almgr_loans_change_state_notes_max_length">
+							<?php esc_html_e( 'State change notes max length', 'asset-lending-manager' ); ?>
+							<span class="almgr-badge-admin" title="<?php esc_attr_e( 'Administrator only', 'asset-lending-manager' ); ?>">A</span>
+						</label>
+					</th>
+					<td>
+						<input
+							type="number"
+							id="almgr_loans_change_state_notes_max_length"
+							name="almgr_loans_change_state_notes_max_length"
+							value="<?php echo esc_attr( $almgr_settings->get( 'loans.change_state_notes_max_length' ) ); ?>"
+							min="0"
+							class="small-text"
+							<?php disabled( ! $almgr_is_admin ); ?>
+						>
+						<p class="description">
+							<?php esc_html_e( 'Maximum character length of the notes field when changing an asset state (to maintenance, return, restore). Set to 0 for unlimited.', 'asset-lending-manager' ); ?>
+						</p>
+					</td>
+				</tr>
 			</table>
 
 			<?php submit_button( __( 'Save Settings', 'asset-lending-manager' ) ); ?>
 
 		<?php elseif ( 'direct_assign' === $almgr_active_tab ) : ?>
 
-			<h2><?php esc_html_e( 'Direct Assignment Settings', 'asset-lending-manager' ); ?></h2>
+			<h2><?php esc_html_e( 'Options', 'asset-lending-manager' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row">
@@ -483,7 +552,7 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 				</tr>
 				<tr>
 					<th scope="row">
-						<?php esc_html_e( 'Allowed target roles', 'asset-lending-manager' ); ?>
+						<?php esc_html_e( 'Assignable user types', 'asset-lending-manager' ); ?>
 						<span class="almgr-badge-admin" title="<?php esc_attr_e( 'Administrator only', 'asset-lending-manager' ); ?>">A</span>
 					</th>
 					<td>
@@ -507,7 +576,7 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 							</label>
 						<?php endforeach; ?>
 						<p class="description">
-							<?php esc_html_e( 'Which user roles can be selected as the target of a direct assignment.', 'asset-lending-manager' ); ?>
+							<?php esc_html_e( 'Select which types of users an operator can assign an asset to.', 'asset-lending-manager' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -553,12 +622,12 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 				</tr>
 			</table>
 
-			<h2><?php esc_html_e( 'System Actor', 'asset-lending-manager' ); ?></h2>
+			<h2><?php esc_html_e( 'System User', 'asset-lending-manager' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row">
 						<label for="almgr_workflow_actor_user_id">
-							<?php esc_html_e( 'Automatic operations actor user ID', 'asset-lending-manager' ); ?>
+							<?php esc_html_e( 'System user for automatic operations', 'asset-lending-manager' ); ?>
 							<span class="almgr-badge-admin" title="<?php esc_attr_e( 'Administrator only', 'asset-lending-manager' ); ?>">A</span>
 						</label>
 					</th>
@@ -573,7 +642,7 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 							<?php disabled( ! $almgr_is_admin ); ?>
 						>
 						<p class="description">
-							<?php esc_html_e( 'WordPress user ID recorded as the actor for automatic system operations (e.g. auto-cancellations). Defaults to 1 (site administrator).', 'asset-lending-manager' ); ?>
+							<?php esc_html_e( 'ID of the WordPress user recorded as responsible for automatic operations (e.g. auto-cancellations). Default: 1 (site administrator).', 'asset-lending-manager' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -583,33 +652,42 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 
 		<?php elseif ( 'frontend' === $almgr_active_tab ) : ?>
 
-			<h2><?php esc_html_e( 'Page Links', 'asset-lending-manager' ); ?></h2>
+			<h2><?php esc_html_e( 'Plugin Pages', 'asset-lending-manager' ); ?></h2>
 			<p>
-				<?php esc_html_e( 'With block themes, using shortcodes is required. With classic themes, you can use either shortcodes or the built-in templates (recommended).', 'asset-lending-manager' ); ?>
+				<?php esc_html_e( 'Link the plugin to the WordPress pages you created. With block themes (Site Editor), you must set the pages here; with classic themes the plugin handles them automatically.', 'asset-lending-manager' ); ?>
 			</p>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row">
 						<label for="almgr_frontend_assets_page_id">
-							<?php esc_html_e( 'Asset archive page', 'asset-lending-manager' ); ?>
+							<?php esc_html_e( 'Asset list page', 'asset-lending-manager' ); ?>
 							<span class="almgr-badge-admin" title="<?php esc_attr_e( 'Administrator only', 'asset-lending-manager' ); ?>">A</span>
 						</label>
 					</th>
 					<td>
 						<?php
-						wp_dropdown_pages(
+						$almgr_disable_field = ( ! $almgr_is_admin || ! $almgr_is_block_theme );
+						$almgr_select        = wp_dropdown_pages(
 							array(
 								'name'              => 'almgr_frontend_assets_page_id',
 								'id'                => 'almgr_frontend_assets_page_id',
 								'selected'          => (int) $almgr_settings->get( 'frontend.assets_page_id' ),
 								'show_option_none'  => esc_html__( '— Not set —', 'asset-lending-manager' ),
 								'option_none_value' => '0',
-								'disabled'          => absint( ! $almgr_is_admin ),
+								'echo'              => 0,
 							)
 						);
+						if ( $almgr_disable_field ) {
+							$almgr_select = str_replace( '<select ', '<select disabled ', $almgr_select );
+						}
+						echo $almgr_select; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output from wp_dropdown_pages().
 						?>
 						<p class="description">
-							<?php esc_html_e( 'Page containing the asset list ([almgr_asset_list]). If you are not using shortcodes, select "— Not set —".', 'asset-lending-manager' ); ?>
+							<?php if ( $almgr_is_block_theme ) : ?>
+								<?php esc_html_e( 'Page containing the asset list ([almgr_asset_list]). Required with block themes.', 'asset-lending-manager' ); ?>
+							<?php else : ?>
+								<?php esc_html_e( 'Not needed: your classic theme handles the asset archive via its built-in template.', 'asset-lending-manager' ); ?>
+							<?php endif; ?>
 						</p>
 					</td>
 				</tr>
@@ -622,19 +700,57 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 					</th>
 					<td>
 						<?php
-						wp_dropdown_pages(
+						$almgr_disable_field = ( ! $almgr_is_admin || ! $almgr_is_block_theme );
+						$almgr_select        = wp_dropdown_pages(
 							array(
 								'name'              => 'almgr_frontend_asset_view_page_id',
 								'id'                => 'almgr_frontend_asset_view_page_id',
 								'selected'          => (int) $almgr_settings->get( 'frontend.asset_view_page_id' ),
 								'show_option_none'  => esc_html__( '— Not set —', 'asset-lending-manager' ),
 								'option_none_value' => '0',
-								'disabled'          => absint( ! $almgr_is_admin ),
+								'echo'              => 0,
 							)
 						);
+						if ( $almgr_disable_field ) {
+							$almgr_select = str_replace( '<select ', '<select disabled ', $almgr_select );
+						}
+						echo $almgr_select; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output from wp_dropdown_pages().
 						?>
 						<p class="description">
-							<?php esc_html_e( 'Page containing the asset detail view ([almgr_asset_view]). If you are not using shortcodes, select "— Not set —".', 'asset-lending-manager' ); ?>
+							<?php if ( $almgr_is_block_theme ) : ?>
+								<?php esc_html_e( 'Page containing the asset detail view ([almgr_asset_view]). Required with block themes.', 'asset-lending-manager' ); ?>
+							<?php else : ?>
+								<?php esc_html_e( 'Not needed: your classic theme handles the asset detail view via its built-in template.', 'asset-lending-manager' ); ?>
+							<?php endif; ?>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<label for="almgr_frontend_asset_history_page_id">
+							<?php esc_html_e( 'Asset history page', 'asset-lending-manager' ); ?>
+							<span class="almgr-badge-admin" title="<?php esc_attr_e( 'Administrator only', 'asset-lending-manager' ); ?>">A</span>
+						</label>
+					</th>
+					<td>
+						<?php
+						$almgr_select = wp_dropdown_pages(
+							array(
+								'name'              => 'almgr_frontend_asset_history_page_id',
+								'id'                => 'almgr_frontend_asset_history_page_id',
+								'selected'          => (int) $almgr_settings->get( 'frontend.asset_history_page_id' ),
+								'show_option_none'  => esc_html__( '— Not set —', 'asset-lending-manager' ),
+								'option_none_value' => '0',
+								'echo'              => 0,
+							)
+						);
+						if ( ! $almgr_is_admin ) {
+							$almgr_select = str_replace( '<select ', '<select disabled ', $almgr_select );
+						}
+						echo $almgr_select; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output from wp_dropdown_pages().
+						?>
+						<p class="description">
+							<?php esc_html_e( 'Page containing the full asset history view ([almgr_asset_history]). Leave empty to keep the feature disabled. On classic themes, the plugin automatically applies a full-width layout for this page — no manual template selection needed.', 'asset-lending-manager' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -647,16 +763,20 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 					</th>
 					<td>
 						<?php
-						wp_dropdown_pages(
+						$almgr_select = wp_dropdown_pages(
 							array(
 								'name'              => 'almgr_frontend_login_redirect_page_id',
 								'id'                => 'almgr_frontend_login_redirect_page_id',
 								'selected'          => (int) $almgr_settings->get( 'frontend.login_redirect_page_id' ),
 								'show_option_none'  => esc_html__( '— Default (/asset/) —', 'asset-lending-manager' ),
 								'option_none_value' => '0',
-								'disabled'          => absint( ! $almgr_is_admin ),
+								'echo'              => 0,
 							)
 						);
+						if ( ! $almgr_is_admin ) {
+							$almgr_select = str_replace( '<select ', '<select disabled ', $almgr_select );
+						}
+						echo $almgr_select; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output from wp_dropdown_pages().
 						?>
 						<p class="description">
 							<?php esc_html_e( 'Page members are redirected to after login. Leave empty to use the default asset archive URL (/asset/).', 'asset-lending-manager' ); ?>
@@ -672,16 +792,20 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 					</th>
 					<td>
 						<?php
-						wp_dropdown_pages(
+						$almgr_select = wp_dropdown_pages(
 							array(
 								'name'              => 'almgr_frontend_logout_redirect_page_id',
 								'id'                => 'almgr_frontend_logout_redirect_page_id',
 								'selected'          => (int) $almgr_settings->get( 'frontend.logout_redirect_page_id' ),
 								'show_option_none'  => esc_html__( '— Default (home) —', 'asset-lending-manager' ),
 								'option_none_value' => '0',
-								'disabled'          => absint( ! $almgr_is_admin ),
+								'echo'              => 0,
 							)
 						);
+						if ( ! $almgr_is_admin ) {
+							$almgr_select = str_replace( '<select ', '<select disabled ', $almgr_select );
+						}
+						echo $almgr_select; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output from wp_dropdown_pages().
 						?>
 						<p class="description">
 							<?php esc_html_e( 'Page members are redirected to after logout. Leave empty to use the site home page.', 'asset-lending-manager' ); ?>
@@ -726,6 +850,22 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 								<?php checked( $almgr_settings->get( 'frontend.default_filters_open' ) ); ?>
 							>
 							<?php esc_html_e( 'Show the search/filter panel expanded when the asset list loads', 'asset-lending-manager' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<?php esc_html_e( 'Default kit filter', 'asset-lending-manager' ); ?>
+					</th>
+					<td>
+						<label>
+							<input
+								type="checkbox"
+								name="almgr_frontend_default_kit_filter"
+								value="1"
+								<?php checked( $almgr_settings->get( 'frontend.default_kit_filter' ) ); ?>
+							>
+							<?php esc_html_e( 'Pre-select "Kit" in the Structure filter when the asset list loads without an explicit filter', 'asset-lending-manager' ); ?>
 						</label>
 					</td>
 				</tr>
@@ -864,7 +1004,7 @@ if ( ! in_array( $almgr_loan_request_operator_mode, array( 'never', 'no_owner', 
 								<?php checked( $almgr_settings->get( 'logging.enabled' ) ); ?>
 								<?php disabled( ! $almgr_is_admin ); ?>
 							>
-							<?php esc_html_e( 'Write ALM events to the debug log (requires WP_DEBUG to be enabled)', 'asset-lending-manager' ); ?>
+							<?php esc_html_e( 'Write plugin events to the debug log (requires WP_DEBUG to be enabled in wp-config.php)', 'asset-lending-manager' ); ?>
 						</label>
 					</td>
 				</tr>

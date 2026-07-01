@@ -67,7 +67,7 @@ class ALMGR_Settings_Manager {
 				'loan_request'               => true,
 				'loan_request_operator_mode' => 'no_owner',
 				'loan_decision'              => true,
-				'loan_confirmation'          => true,
+				'direct_assign'              => true,
 			),
 			'template'      => array(
 				'subject' => $templates['subject'],
@@ -94,10 +94,12 @@ class ALMGR_Settings_Manager {
 			'frontend'      => array(
 				'assets_page_id'          => 0,
 				'asset_view_page_id'      => 0,
+				'asset_history_page_id'   => 0,
 				'login_redirect_page_id'  => 0,
 				'logout_redirect_page_id' => 0,
 				'asset_list_per_page'     => ALMGR_ASSET_LIST_PER_PAGE,
 				'default_filters_open'    => false,
+				'default_kit_filter'      => false,
 			),
 			'autocomplete'  => array(
 				'min_chars'                      => 3,
@@ -117,6 +119,10 @@ class ALMGR_Settings_Manager {
 			),
 			'rest_api'      => array(
 				'enabled' => true,
+			),
+			'contact_form'  => array(
+				'enabled'            => true,
+				'max_message_length' => 500,
 			),
 		);
 	}
@@ -160,6 +166,13 @@ class ALMGR_Settings_Manager {
 
 		if ( ! is_array( $saved ) ) {
 			$saved = array();
+		}
+
+		// Migration: notifications.loan_confirmation renamed to notifications.direct_assign.
+		if ( isset( $saved['notifications']['loan_confirmation'] ) && ! isset( $saved['notifications']['direct_assign'] ) ) {
+			$saved['notifications']['direct_assign'] = $saved['notifications']['loan_confirmation'];
+			unset( $saved['notifications']['loan_confirmation'] );
+			update_option( $this->option_name, $saved );
 		}
 
 		return $this->deep_merge( $this->get_defaults(), $saved );

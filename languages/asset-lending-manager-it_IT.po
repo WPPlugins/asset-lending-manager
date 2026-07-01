@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Asset Lending Manager\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-14 14:10+0000\n"
-"PO-Revision-Date: 2026-05-02 16:26+0000\n"
+"PO-Revision-Date: 2026-07-01 08:19+0000\n"
 "Last-Translator: Amministra Tore\n"
 "Language-Team: Italiano\n"
 "Language: it_IT\n"
@@ -12,10 +12,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.8.2; wp-6.9.1; php-8.4.10\n"
+"X-Loco-Version: 2.8.5; wp-7.0; php-8.4.10\n"
 "X-Domain: asset-lending-manager"
 
-#: templates/shortcodes/asset-view.php:198
+#: templates/shortcodes/asset-view.php:205
 msgid "(opens in new tab)"
 msgstr "(si apre in una nuova scheda)"
 
@@ -32,7 +32,7 @@ msgstr ""
 "."
 
 #. %s: current owner display name
-#: templates/shortcodes/asset-view.php:590
+#: templates/shortcodes/asset-view.php:660
 #, php-format
 msgid ""
 "<strong>Warning:</strong> this asset is currently on loan to %s. Changing "
@@ -41,55 +41,64 @@ msgstr ""
 "<strong>Attenzione:</strong> questa risorsa è attualmente in prestito a %s. "
 "Modificare lo stato terminerà il prestito attivo."
 
-#: plugin-config.php:92
+#: plugin-config.php:104
 msgid "[ALM] Asset assigned to you: {ASSET_TITLE}"
 msgstr "[ALM] Risorsa assegnata a te: {ASSET_TITLE}"
 
-#: plugin-config.php:93
+#: plugin-config.php:105
 msgid "[ALM] Asset reassigned: {ASSET_TITLE}"
 msgstr "[ALM] Risorsa riassegnata: {ASSET_TITLE}"
 
-#: plugin-config.php:94
+#: plugin-config.php:106
 msgid "[ALM] Asset returned: {ASSET_TITLE}"
 msgstr "[ALM] Risorsa restituita: {ASSET_TITLE}"
 
-#: plugin-config.php:89
+#: plugin-config.php:101
 msgid "[ALM] Loan request approved: {ASSET_TITLE}"
 msgstr "[ALM] Richiesta di prestito approvata: {ASSET_TITLE}"
 
-#: plugin-config.php:91
+#: plugin-config.php:103
 msgid "[ALM] Loan request canceled: {ASSET_TITLE}"
 msgstr "[ALM] Richiesta di prestito annullata: {ASSET_TITLE}"
 
-#: plugin-config.php:90
+#: plugin-config.php:102
 msgid "[ALM] Loan request rejected: {ASSET_TITLE}"
 msgstr "[ALM] Richiesta di prestito rifiutata: {ASSET_TITLE}"
 
-#: plugin-config.php:87
+#: plugin-config.php:99
 msgid "[ALM] Loan request submitted: {ASSET_TITLE}"
 msgstr "[ALM] Richiesta di prestito inviata: {ASSET_TITLE}"
 
-#: plugin-config.php:88
+#: plugin-config.php:107
+msgid "[ALM] Message from {SENDER_NAME} about {ASSET_TITLE}"
+msgstr "[ALM] Messaggio da {SENDER_NAME} riguardo a {ASSET_TITLE}"
+
+#: plugin-config.php:100
 msgid "[ALM] New loan request received: {ASSET_TITLE}"
 msgstr "[ALM] Nuova richiesta di prestito ricevuta: {ASSET_TITLE}"
 
-#: admin/almgr-settings-page.php:384
+#: admin/almgr-settings-page.php:431
 msgid "A user can have more than one pending loan request at the same time"
 msgstr ""
-"Un utente può avere più di una richiesta di prestito in sospeso "
+"Un utente può avere più richieste di prestito in attesa contemporaneamenteUn "
+"utente può avere più di una richiesta di prestito in sospeso "
 "contemporaneamente"
 
 #: includes/class-almgr-installer.php:246
 msgid "Accessory"
 msgstr "Accessorio"
 
-#: templates/shortcodes/asset-view.php:410
-#: templates/shortcodes/asset-view.php:459
+#: includes/class-almgr-loan-manager.php:1607
+msgid "ACF plugin is not active. Kit operations require ACF."
+msgstr "Il plugin ACF non è attivo. Le operazioni del kit richiedono ACF."
+
+#: templates/shortcodes/asset-view.php:480
+#: templates/shortcodes/asset-view.php:529
 msgid "Actions"
 msgstr "Azioni"
 
-#: includes/class-almgr-plugin-manager.php:264
-#: includes/class-almgr-plugin-manager.php:265
+#: includes/class-almgr-plugin-manager.php:266
+#: includes/class-almgr-plugin-manager.php:267
 msgid "Add a asset"
 msgstr "Aggiungi risorsa"
 
@@ -101,21 +110,30 @@ msgstr "Aggiungi nuova"
 msgid "Add New Asset"
 msgstr "Aggiungi nuova risorsa"
 
-#: templates/shortcodes/asset-view.php:147
+#: admin/almgr-settings-page.php:162
+msgid ""
+"Additional address that receives a copy of every loan request. Leave empty "
+"to disable."
+msgstr ""
+"Indirizzo aggiuntivo che riceve una copia di ogni richiesta di prestito. "
+"Lascia vuoto per disabilitare."
+
+#: templates/shortcodes/asset-view.php:154
 msgid "Additional fields"
 msgstr "Campi aggiuntivi"
 
-#: admin/almgr-settings-page.php:104 admin/almgr-settings-page.php:125
-#: admin/almgr-settings-page.php:146 admin/almgr-settings-page.php:170
-#: admin/almgr-settings-page.php:209 admin/almgr-settings-page.php:396
-#: admin/almgr-settings-page.php:418 admin/almgr-settings-page.php:440
-#: admin/almgr-settings-page.php:469 admin/almgr-settings-page.php:487
-#: admin/almgr-settings-page.php:562 admin/almgr-settings-page.php:595
-#: admin/almgr-settings-page.php:620 admin/almgr-settings-page.php:645
-#: admin/almgr-settings-page.php:670 admin/almgr-settings-page.php:810
-#: admin/almgr-settings-page.php:856 admin/almgr-settings-page.php:875
-#: admin/almgr-settings-page.php:907 admin/almgr-settings-page.php:925
-#: admin/almgr-settings-page.php:952 admin/almgr-settings-page.php:987
+#: admin/almgr-settings-page.php:107 admin/almgr-settings-page.php:128
+#: admin/almgr-settings-page.php:149 admin/almgr-settings-page.php:173
+#: admin/almgr-settings-page.php:212 admin/almgr-settings-page.php:443
+#: admin/almgr-settings-page.php:465 admin/almgr-settings-page.php:487
+#: admin/almgr-settings-page.php:509 admin/almgr-settings-page.php:538
+#: admin/almgr-settings-page.php:556 admin/almgr-settings-page.php:631
+#: admin/almgr-settings-page.php:664 admin/almgr-settings-page.php:698
+#: admin/almgr-settings-page.php:732 admin/almgr-settings-page.php:761
+#: admin/almgr-settings-page.php:790 admin/almgr-settings-page.php:950
+#: admin/almgr-settings-page.php:996 admin/almgr-settings-page.php:1015
+#: admin/almgr-settings-page.php:1047 admin/almgr-settings-page.php:1065
+#: admin/almgr-settings-page.php:1092 admin/almgr-settings-page.php:1127
 msgid "Administrator only"
 msgstr "Solo amministratore"
 
@@ -128,7 +146,7 @@ msgstr "Avanzato"
 msgid "Advanced Filters"
 msgstr "Filtri Avanzati"
 
-#: admin/almgr-settings-page.php:34
+#: admin/almgr-settings-page.php:35
 msgid "Advanced Settings"
 msgstr "Avanzate"
 
@@ -148,11 +166,19 @@ msgstr "Tutte le strutture"
 msgid "All types"
 msgstr "Tutti i tipi"
 
-#: admin/almgr-settings-page.php:374
+#: admin/almgr-settings-page.php:283
+msgid ""
+"Allow logged-in users to send a message to the current owner or, when "
+"unassigned, to all operators"
+msgstr ""
+"Consenti agli utenti autenticati di inviare un messaggio al proprietario "
+"corrente o, se non assegnato, a tutti gli operatori."
+
+#: admin/almgr-settings-page.php:421
 msgid "Allow multiple requests"
 msgstr "Consenti richieste multiple"
 
-#: admin/almgr-settings-page.php:480
+#: admin/almgr-settings-page.php:549
 msgid ""
 "Allow operators/administrators to assign an asset directly to a user without "
 "a loan request"
@@ -160,7 +186,7 @@ msgstr ""
 "Consenti a operatori/amministratori di assegnare una risorsa direttamente a "
 "un utente senza una richiesta di prestito"
 
-#: admin/almgr-settings-page.php:821
+#: admin/almgr-settings-page.php:961
 #| msgid ""
 #| "Allow unauthenticated requests to the asset autocomplete REST endpoint "
 #| "(/wp-json/alm/v1/assets/autocomplete)"
@@ -175,29 +201,25 @@ msgstr ""
 msgid "Allowed role values:"
 msgstr "Valori ruolo consentiti:"
 
-#: admin/almgr-settings-page.php:486
-msgid "Allowed target roles"
-msgstr "Ruoli destinatari consentiti"
-
 #: admin/almgr-tools-page.php:365
 msgid "Allowed values:"
 msgstr "Valori consentiti:"
 
 #. Page title.
-#: includes/class-almgr-plugin-manager.php:244
+#: includes/class-almgr-plugin-manager.php:246
 msgid "ALM"
 msgstr "ALM"
 
-#: admin/almgr-settings-page.php:72 includes/class-almgr-plugin-manager.php:309
+#: admin/almgr-settings-page.php:75 includes/class-almgr-plugin-manager.php:311
 msgid "ALM Settings"
 msgstr "Impostazioni ALM"
 
-#: admin/almgr-tools-page.php:74 includes/class-almgr-plugin-manager.php:319
+#: admin/almgr-tools-page.php:74 includes/class-almgr-plugin-manager.php:321
 msgid "ALM Tools"
 msgstr "Strumenti ALM"
 
 #. %s: example formatted code
-#: admin/almgr-settings-page.php:969
+#: admin/almgr-settings-page.php:1109
 #, php-format
 msgid ""
 "Alphanumeric prefix prepended to the asset ID to form the human-readable "
@@ -206,12 +228,12 @@ msgstr ""
 "Prefisso alfanumerico anteposto all'ID risorsa per formare il codice risorsa "
 "leggibile (es. %s)."
 
-#: admin/almgr-settings-page.php:225
+#: admin/almgr-settings-page.php:228
 msgid "Always"
 msgstr "Sempre"
 
 #. %s: ambiguous kit component title from CSV.
-#: includes/class-almgr-tools-manager.php:1689
+#: includes/class-almgr-tools-manager.php:1699
 #, php-format
 msgid "Ambiguous component slug for \"%s\"."
 msgstr "Slug componente ambiguo per \"%s\"."
@@ -219,47 +241,48 @@ msgstr "Slug componente ambiguo per \"%s\"."
 #: admin/almgr-tools-page.php:104
 msgid "An error occurred while loading default terms."
 msgstr ""
-"Si è verificato un errore durante il caricamento dei termini predefiniti."
+"Si è verificato un errore durante il caricamento dei termini predefiniti.Si "
+"è verificato un errore durante il caricamento dei termini predefiniti."
 
-#: includes/class-almgr-notification-manager.php:475
+#: includes/class-almgr-notification-manager.php:453
 msgid "an operator"
-msgstr "an operator"
+msgstr "un operatore"
 
-#: templates/shortcodes/asset-view.php:586
+#: templates/shortcodes/asset-view.php:656
 msgid "an unknown user"
 msgstr "un utente sconosciuto"
 
-#: admin/almgr-settings-page.php:805
+#: admin/almgr-settings-page.php:945
 msgid "API Access"
 msgstr "Accesso API"
 
-#: assets/js/frontend-assets.js:811
+#: assets/js/frontend-assets.js:830
 msgid "Approval failed. Please try again."
 msgstr "Approvazione non riuscita. Riprova."
 
-#: assets/js/frontend-assets.js:827
+#: assets/js/frontend-assets.js:846
 msgid "Approval request failed. Please try again."
 msgstr "Richiesta di approvazione non riuscita. Riprova."
 
-#: templates/shortcodes/asset-view.php:469
+#: templates/shortcodes/asset-view.php:539
 msgid "Approve"
 msgstr "Approva"
 
 #. %s: loan requester display name.
-#: templates/shortcodes/asset-view.php:428
+#: templates/shortcodes/asset-view.php:498
 #, php-format
 msgid "Approve request from %s"
 msgstr "Approva la richiesta di %s"
 
-#: plugin-config.php:145
+#: plugin-config.php:162
 msgid "Approved"
 msgstr "Approvata"
 
-#: assets/js/frontend-assets.js:777
+#: assets/js/frontend-assets.js:793
 msgid "Approving..."
 msgstr "In approvazione..."
 
-#: assets/js/frontend-assets.js:640
+#: assets/js/frontend-assets.js:656
 msgid "Are you sure you want to approve this loan request?"
 msgstr "Sei sicuro di voler approvare questa richiesta di prestito?"
 
@@ -267,16 +290,12 @@ msgstr "Sei sicuro di voler approvare questa richiesta di prestito?"
 msgid "Asset"
 msgstr "Risorsa"
 
-#: admin/almgr-settings-page.php:594
-msgid "Asset archive page"
-msgstr "Pagina archivio risorse"
-
-#: includes/class-almgr-loan-manager.php:1613
-#: includes/class-almgr-loan-manager.php:1717 assets/js/frontend-assets.js:1168
+#: includes/class-almgr-loan-manager.php:1863
+#: includes/class-almgr-loan-manager.php:1973 assets/js/frontend-assets.js:1187
 msgid "Asset assigned successfully."
 msgstr "Risorsa assegnata con successo."
 
-#: includes/class-almgr-loan-manager.php:1793
+#: includes/class-almgr-loan-manager.php:2180
 msgid "Asset can only be force-returned when it is on loan."
 msgstr "Un bene può essere restituito forzatamente solo se è dato in prestito."
 
@@ -284,25 +303,38 @@ msgstr "Un bene può essere restituito forzatamente solo se è dato in prestito.
 msgid "asset catalog with search filters"
 msgstr "catalogo risorse con filtri di ricerca"
 
-#: admin/almgr-settings-page.php:946
+#: admin/almgr-settings-page.php:1086
 msgid "Asset Code"
 msgstr "Codice risorsa"
 
-#: includes/class-almgr-tools-manager.php:1867
+#: includes/class-almgr-tools-manager.php:1877
 msgid "Asset created."
 msgstr "Risorsa creata."
 
-#: admin/almgr-settings-page.php:619
+#: admin/almgr-settings-page.php:697
 msgid "Asset detail page"
 msgstr "Dettaglio della risorsa"
+
+#: templates/shortcodes/asset-history.php:42
+#: templates/shortcodes/asset-history.php:44
+msgid "Asset history"
+msgstr "Cronologia risorsa"
+
+#: admin/almgr-settings-page.php:731
+msgid "Asset history page"
+msgstr "Pagina cronologia risorsa"
+
+#: templates/shortcodes/asset-history.php:135
+msgid "Asset history pagination"
+msgstr "Paginazione cronologia risorsa"
 
 #: includes/class-almgr-loan-manager.php:328
 #: includes/class-almgr-loan-manager.php:617
 msgid "Asset ID mismatch."
 msgstr "ID risorsa non corrispondente."
 
-#: assets/js/frontend-assets.js:241 assets/js/frontend-assets.js:353
-#: assets/js/frontend-assets.js:466 assets/js/frontend-assets.js:548
+#: assets/js/frontend-assets.js:243 assets/js/frontend-assets.js:355
+#: assets/js/frontend-assets.js:473 assets/js/frontend-assets.js:560
 msgid "Asset ID not found."
 msgstr "ID risorsa non trovato."
 
@@ -310,12 +342,12 @@ msgstr "ID risorsa non trovato."
 msgid "Asset image"
 msgstr "Immagine della risorsa"
 
-#: includes/class-almgr-loan-manager.php:2089
+#: includes/class-almgr-loan-manager.php:2541
 msgid "Asset is not in a restorable state."
 msgstr "La risorsa non è in uno stato ripristinabile."
 
 #. Name of the plugin
-#: includes/class-almgr-plugin-manager.php:243
+#: includes/class-almgr-plugin-manager.php:245
 msgid "Asset Lending Manager"
 msgstr "Asset Lending Manager"
 
@@ -324,8 +356,8 @@ msgid "Asset Lending Manager logo"
 msgstr "Logo di Asset Lending Manager"
 
 #: includes/class-almgr-asset-manager.php:204
-#: includes/class-almgr-plugin-manager.php:300
-#: includes/class-almgr-plugin-manager.php:301
+#: includes/class-almgr-plugin-manager.php:302
+#: includes/class-almgr-plugin-manager.php:303
 msgid "Asset Level"
 msgstr "Livello risorsa"
 
@@ -333,9 +365,13 @@ msgstr "Livello risorsa"
 msgid "Asset Levels"
 msgstr "Livelli risorse"
 
-#: admin/almgr-settings-page.php:693
+#: admin/almgr-settings-page.php:817
 msgid "Asset List"
 msgstr "Lista risorse"
+
+#: admin/almgr-settings-page.php:663
+msgid "Asset list page"
+msgstr "Pagina elenco risorse"
 
 #: templates/shortcodes/asset-list.php:311
 msgid "Asset list pagination"
@@ -345,18 +381,18 @@ msgstr "Paginazione della lista delle risorse"
 msgid "Asset name is required."
 msgstr "Il nome della risorsa e obbligatorio."
 
-#: includes/class-almgr-frontend-manager.php:464
-#: includes/class-almgr-frontend-manager.php:741
+#: includes/class-almgr-frontend-manager.php:509
+#: includes/class-almgr-frontend-manager.php:882
 #: includes/class-almgr-loan-manager.php:144
-#: includes/class-almgr-loan-manager.php:1157
-#: includes/class-almgr-loan-manager.php:1568
-#: includes/class-almgr-loan-manager.php:1788
-#: includes/class-almgr-loan-manager.php:2084
+#: includes/class-almgr-loan-manager.php:1389
+#: includes/class-almgr-loan-manager.php:1818
+#: includes/class-almgr-loan-manager.php:2175
+#: includes/class-almgr-loan-manager.php:2536
 #: includes/class-almgr-rest-manager.php:435
 msgid "Asset not found."
 msgstr "Risorsa non trovata."
 
-#: templates/shortcodes/asset-view.php:65
+#: templates/shortcodes/asset-view.php:72
 msgid "Asset overview"
 msgstr "Anteprima della risorsa"
 
@@ -368,28 +404,28 @@ msgstr ""
 "Le pagine delle risorse sono servite automaticamente tramite i modelli "
 "integrati del plugin, senza bisogno di shortcode:"
 
-#: includes/class-almgr-loan-manager.php:2198 assets/js/frontend-assets.js:1176
+#: includes/class-almgr-loan-manager.php:2679 assets/js/frontend-assets.js:1195
 msgid "Asset restored to available successfully."
 msgstr "Risorsa ripristinata a disponibile con successo."
 
 #: includes/class-almgr-asset-manager.php:182
-#: includes/class-almgr-plugin-manager.php:291
-#: includes/class-almgr-plugin-manager.php:292
+#: includes/class-almgr-plugin-manager.php:293
+#: includes/class-almgr-plugin-manager.php:294
 msgid "Asset State"
 msgstr "Stato risorsa"
 
-#: includes/class-almgr-loan-manager.php:1796
+#: includes/class-almgr-loan-manager.php:2183
 msgid "Asset state cannot be changed from its current state."
 msgstr ""
-"Lo stato della risorsa non può essere modificato rispetto al suo stato "
-"attuale."
+"Lo stato della risorsa non può essere modificato dallo stato attuale.Lo "
+"stato della risorsa non può essere modificato rispetto al suo stato attuale."
 
-#: templates/shortcodes/asset-view.php:570
-#: templates/shortcodes/asset-view.php:574
+#: templates/shortcodes/asset-view.php:640
+#: templates/shortcodes/asset-view.php:644
 msgid "Asset state management"
 msgstr "Gestione stato risorsa"
 
-#: includes/class-almgr-loan-manager.php:1952 assets/js/frontend-assets.js:1172
+#: includes/class-almgr-loan-manager.php:2370 assets/js/frontend-assets.js:1191
 msgid "Asset state updated successfully."
 msgstr "Stato della risorsa aggiornato con successo."
 
@@ -398,8 +434,8 @@ msgid "Asset States"
 msgstr "Stati risorsa"
 
 #: includes/class-almgr-asset-manager.php:138
-#: includes/class-almgr-plugin-manager.php:273
-#: includes/class-almgr-plugin-manager.php:274
+#: includes/class-almgr-plugin-manager.php:275
+#: includes/class-almgr-plugin-manager.php:276
 msgid "Asset Structure"
 msgstr "Struttura risorsa"
 
@@ -407,13 +443,17 @@ msgstr "Struttura risorsa"
 msgid "Asset Structures"
 msgstr "Strutture risorsa"
 
-#: templates/shortcodes/asset-view.php:97
+#: templates/shortcodes/asset-history.php:77
+msgid "Asset suggestions"
+msgstr "Suggerimenti risorse"
+
+#: templates/shortcodes/asset-view.php:104
 msgid "Asset taxonomies"
 msgstr "Tassonomie della risorsa"
 
 #: includes/class-almgr-asset-manager.php:160
-#: includes/class-almgr-plugin-manager.php:282
-#: includes/class-almgr-plugin-manager.php:283
+#: includes/class-almgr-plugin-manager.php:284
+#: includes/class-almgr-plugin-manager.php:285
 msgid "Asset Type"
 msgstr "Tipo risorsa"
 
@@ -421,17 +461,21 @@ msgstr "Tipo risorsa"
 msgid "Asset Types"
 msgstr "Tipi risorsa"
 
+#: templates/shortcodes/asset-history.php:102
+msgid "Asset:"
+msgstr "Risorsa:"
+
 #. parent slug.
 #. page title.
 #: admin/almgr-tools-page.php:52 admin/almgr-tools-page.php:56
 #: includes/class-almgr-asset-manager.php:93
 #: includes/class-almgr-asset-manager.php:103
-#: includes/class-almgr-plugin-manager.php:255
-#: includes/class-almgr-plugin-manager.php:256
+#: includes/class-almgr-plugin-manager.php:257
+#: includes/class-almgr-plugin-manager.php:258
 msgid "Assets"
 msgstr "Risorse"
 
-#: admin/almgr-settings-page.php:1066
+#: admin/almgr-settings-page.php:1206
 msgid ""
 "Assets currently held by a specific member (on-loan). Returns id, code, "
 "title, structure, type, external_code, location, thumbnail_url, permalink."
@@ -445,40 +489,44 @@ msgstr ""
 msgid "Assets found: %d"
 msgstr "Risorse trovate: %d"
 
-#: admin/almgr-settings-page.php:698
+#: admin/almgr-settings-page.php:822
 msgid "Assets per page"
 msgstr "Risorse per pagina"
 
-#: templates/shortcodes/asset-view.php:558
+#: templates/shortcodes/asset-view.php:628
 msgid "Assign asset"
 msgstr "Assegna risorsa"
 
-#: templates/shortcodes/asset-view.php:520
+#: templates/shortcodes/asset-view.php:590
 msgid "Assign to user:"
 msgstr "Assegna a utente:"
 
-#: includes/class-almgr-loan-manager.php:1574
+#: admin/almgr-settings-page.php:555
+msgid "Assignable user types"
+msgstr "Tipi di utenti assegnabili"
+
+#: includes/class-almgr-loan-manager.php:1824
 msgid "Assignee user not found."
 msgstr "Utente destinatario non trovato."
 
-#: assets/js/frontend-assets.js:384
+#: assets/js/frontend-assets.js:386
 msgid "Assigning..."
 msgstr "Assegnazione in corso..."
 
-#: assets/js/frontend-assets.js:408
+#: assets/js/frontend-assets.js:414
 msgid "Assignment failed. Please try again."
 msgstr "Assegnazione non riuscita. Riprova."
 
-#: includes/class-almgr-loan-manager.php:1549
+#: includes/class-almgr-loan-manager.php:1799
 msgid "Assignment reason is required."
 msgstr "Il motivo dell'assegnamento è obbligatorio."
 
 #. %d: maximum number of characters allowed
-#: includes/class-almgr-loan-manager.php:1558
+#: includes/class-almgr-loan-manager.php:1808
 msgid "Assignment reason must not exceed %d characters."
 msgstr "Il motivo dell'assegnamento non deve superare i %d caratteri."
 
-#: admin/almgr-settings-page.php:1007
+#: admin/almgr-settings-page.php:1147
 msgid "Authentication"
 msgstr "Autenticazione"
 
@@ -486,29 +534,33 @@ msgstr "Autenticazione"
 msgid "Author site"
 msgstr "Autore del sito"
 
-#: admin/almgr-settings-page.php:520
+#: admin/almgr-settings-page.php:589
 msgid "Automatic Cancellations"
 msgstr "Cancellazioni automatiche"
 
-#: admin/almgr-settings-page.php:561
-msgid "Automatic operations actor user ID"
-msgstr "ID utente attore delle operazioni automatiche"
+#: admin/almgr-settings-page.php:33
+msgid "Automations"
+msgstr "Automazioni"
 
 #: includes/class-almgr-asset-manager.php:529
 #: includes/class-almgr-installer.php:277
 msgid "Available"
 msgstr "Disponibile"
 
-#: admin/almgr-settings-page.php:1039
+#: admin/almgr-settings-page.php:1179
 msgid "Available Endpoints"
 msgstr "Endpoint disponibili"
 
-#: admin/almgr-settings-page.php:315
+#: admin/almgr-settings-page.php:362
 msgid "Available placeholders:"
 msgstr "Segnaposto disponibili:"
 
+#: templates/shortcodes/asset-view.php:843
+msgid "Back to asset list"
+msgstr "Torna all'elenco delle risorse"
+
 #. %s: example base URL
-#: admin/almgr-settings-page.php:1076
+#: admin/almgr-settings-page.php:1216
 #, php-format
 msgid "Base URL: %s"
 msgstr "URL di base: %s"
@@ -522,11 +574,11 @@ msgstr "Base"
 msgid "Binoculars"
 msgstr "Binocolo"
 
-#: admin/plugin-main-page.php:93
+#: admin/plugin-main-page.php:94
 msgid "Block themes"
 msgstr "Temi a blochi"
 
-#: admin/plugin-main-page.php:94
+#: admin/plugin-main-page.php:95
 msgid ""
 "Block themes do not support automatic PHP template overrides. The /asset/ "
 "and /asset/slug/ URLs exist but render the theme's default layout without "
@@ -536,7 +588,7 @@ msgstr ""
 "PHP. Gli URL /asset/ e /asset/slug/ esistono, ma visualizzano il layout "
 "predefinito del tema senza alcun contenuto di plugin."
 
-#: admin/almgr-settings-page.php:303
+#: admin/almgr-settings-page.php:350
 msgid "Body"
 msgstr "Corpo"
 
@@ -544,45 +596,47 @@ msgstr "Corpo"
 msgid "Book"
 msgstr "Libro"
 
-#: assets/js/frontend-assets.js:1406
+#: assets/js/frontend-assets.js:1432
 msgid "Camera access denied. Please allow camera permissions."
 msgstr "Accesso alla fotocamera negato. Controlla i permessi del browser."
 
-#: assets/js/frontend-assets.js:689 assets/js/frontend-assets.js:944
+#: assets/js/frontend-assets.js:705 assets/js/frontend-assets.js:963
 msgid "Cancel"
 msgstr "Annulla"
 
-#: admin/almgr-settings-page.php:540
+#: admin/almgr-settings-page.php:609
 msgid "Cancel component requests when kit assigned"
 msgstr "Cancella le richieste dei componenti quando il kit viene assegnato"
 
-#: admin/almgr-settings-page.php:524
+#: admin/almgr-settings-page.php:593
 msgid "Cancel concurrent requests on assign"
 msgstr "Cancella le richieste concorrenti all'assegnazione"
 
-#: plugin-config.php:147
+#: plugin-config.php:164
 msgid "Canceled"
 msgstr "Annullata"
 
-#: includes/class-almgr-loan-manager.php:1164
+#: includes/class-almgr-loan-manager.php:1396
 msgid "Cannot approve: asset is no longer available for loan."
 msgstr ""
 "Impossibile approvare: la risorsa non è più disponibile per il prestito."
+"Impossibile approvare: la risorsa non è più disponibile per il prestito."
 
-#: includes/class-almgr-loan-manager.php:1650
+#: includes/class-almgr-loan-manager.php:1901
 msgid "Cannot assign an asset that is in maintenance or retired state."
 msgstr "Impossibile assegnare una risorsa in stato di manutenzione o ritirata."
 
 #: includes/class-almgr-tools-manager.php:186
 #: includes/class-almgr-tools-manager.php:290
-#: includes/class-almgr-tools-manager.php:384
+#: includes/class-almgr-tools-manager.php:394
 msgid "Cannot start CSV export because headers are already sent."
 msgstr ""
-"Impossibile avviare l'esportazione CSV perché gli header sono già stati "
-"inviati."
+"Impossibile avviare l'esportazione CSV: le intestazioni sono già state "
+"inviate.Impossibile avviare l'esportazione CSV perché gli header sono già "
+"stati inviati."
 
-#: templates/shortcodes/asset-view.php:756
-#: templates/shortcodes/asset-view.php:793
+#: templates/shortcodes/partials/asset-history-table.php:50
+#: templates/shortcodes/partials/asset-history-table.php:81
 msgid "Changed by"
 msgstr "Eseguito da"
 
@@ -590,11 +644,11 @@ msgstr "Eseguito da"
 msgid "Classic themes"
 msgstr "Temi classici"
 
-#: assets/js/frontend-assets.js:1313
+#: assets/js/frontend-assets.js:1334
 msgid "Close"
 msgstr "Chiudi"
 
-#: assets/js/frontend-assets.js:883
+#: assets/js/frontend-assets.js:902
 msgid "Close dialog"
 msgstr "Chiudi finestra di dialogo"
 
@@ -602,20 +656,21 @@ msgstr "Chiudi finestra di dialogo"
 msgid "Close image"
 msgstr "Chiudi immagine"
 
-#: templates/shortcodes/asset-view.php:447
-#: templates/shortcodes/asset-view.php:815 assets/js/frontend-assets.js:1436
+#: templates/shortcodes/asset-view.php:517
+#: templates/shortcodes/partials/asset-history-table.php:103
+#: assets/js/frontend-assets.js:1462
 msgid "Close message"
 msgstr "Chiudi messaggio"
 
-#: assets/js/frontend-assets.js:1315
+#: assets/js/frontend-assets.js:1336
 msgid "Close QR scanner"
 msgstr "Chiudi scanner QR"
 
-#: templates/shortcodes/asset-view.php:229
+#: templates/shortcodes/asset-view.php:236
 msgid "Code"
 msgstr "Codice"
 
-#: admin/almgr-settings-page.php:951
+#: admin/almgr-settings-page.php:1091
 msgid "Code prefix"
 msgstr "Prefisso codice"
 
@@ -623,73 +678,86 @@ msgstr "Prefisso codice"
 msgid "Component"
 msgstr "Componente"
 
-#. %s: kit component title
-#: includes/class-almgr-loan-manager.php:1040
-#, php-format
-msgid ""
-"Component \"%s\" is already on loan and cannot be assigned as part of this "
-"kit."
-msgstr ""
-"Il componente \"%s\" è già in prestito e non può essere assegnato come parte "
-"di questo kit."
-
-#. %s: kit component title
-#: includes/class-almgr-loan-manager.php:1028
-#, php-format
-msgid ""
-"Component \"%s\" is in a non-loanable state and cannot be assigned as part "
-"of this kit."
-msgstr ""
-"Il componente \"%s\" è in uno stato non prestabile e non può essere "
-"assegnato come parte di questo kit."
-
 #. %s: invalid kit component title.
-#: includes/class-almgr-tools-manager.php:1658
+#: includes/class-almgr-tools-manager.php:1668
 #, php-format
 msgid "Component \"%s\" is not valid."
 msgstr "Il componente \"%s\" non è valido."
 
+#: includes/class-almgr-loan-manager.php:1146
+#: includes/class-almgr-loan-manager.php:2085
+msgid "Component has been retired."
+msgstr "Il componente è stato ritirato."
+
+#: includes/class-almgr-loan-manager.php:2071
+#: includes/class-almgr-loan-manager.php:2077
+#: includes/class-almgr-loan-manager.php:2093
+msgid "Component is not controlled by this kit."
+msgstr "Il componente non è gestito da questo kit."
+
+#: includes/class-almgr-loan-manager.php:1151
+msgid "Component is on loan to another user."
+msgstr "Il componente è in prestito a un altro utente."
+
+#: includes/class-almgr-loan-manager.php:1142
+#: includes/class-almgr-loan-manager.php:2084
+msgid "Component is under maintenance."
+msgstr "Il componente è in manutenzione."
+
 #. %s: missing kit component title from CSV.
-#: includes/class-almgr-tools-manager.php:1680
+#: includes/class-almgr-tools-manager.php:1690
 #, php-format
 msgid "Component not found: \"%s\"."
 msgstr "Componente non trovato: \"%s\"."
+
+#: includes/class-almgr-loan-manager.php:1155
+msgid "Component state is unknown."
+msgstr "Lo stato del componente è sconosciuto."
 
 #: includes/class-almgr-acf-asset-adapter.php:34
 #: includes/class-almgr-asset-manager.php:370
 msgid "Components"
 msgstr "Componenti"
 
-#: assets/js/frontend-assets.js:694
+#: assets/js/frontend-assets.js:710
 msgid "Confirm"
 msgstr "Conferma"
 
-#: assets/js/frontend-assets.js:639
+#: assets/js/frontend-assets.js:655
 msgid "Confirm Approval"
 msgstr "Conferma approvazione"
 
-#: admin/almgr-settings-page.php:229
+#: admin/almgr-settings-page.php:266 templates/shortcodes/asset-view.php:374
+#: templates/shortcodes/asset-view.php:378
+msgid "Contact current owner"
+msgstr "Contatta il possessore attuale"
+
+#: admin/almgr-settings-page.php:53
+msgid "Contact current owner — to recipient"
+msgstr "Contattare il proprietario attuale — al destinatario"
+
+#: admin/almgr-settings-page.php:232
 msgid ""
-"Controls additional notifications to users with role \"almgr_operator\". "
-"Duplicate email addresses are automatically de-duplicated."
+"Controls whether operators receive an additional notification for each loan "
+"request submitted."
 msgstr ""
-"Controlla le notifiche aggiuntive agli utenti con ruolo \"almgr_operator\". "
-"Gli indirizzi email duplicati vengono deduplicati automaticamente."
+"Determina se gli operatori ricevono una notifica aggiuntiva per ogni "
+"richiesta di prestito inviata."
 
 #: includes/class-almgr-acf-asset-adapter.php:30
 #: includes/class-almgr-asset-manager.php:361
 msgid "Cost"
 msgstr "Costo"
 
-#: assets/js/frontend-assets.js:455
+#: assets/js/frontend-assets.js:461
 msgid "Could not determine target state."
 msgstr "Impossibile determinare lo stato di destinazione."
 
-#: admin/almgr-settings-page.php:1020
+#: admin/almgr-settings-page.php:1160
 msgid "Create a new Application Password and copy it."
 msgstr "Crea una nuova Password applicazione e copiala."
 
-#: admin/plugin-main-page.php:97
+#: admin/plugin-main-page.php:98
 msgid ""
 "Create a page and add the [almgr_asset_list] shortcode. This becomes your "
 "asset catalog."
@@ -697,13 +765,23 @@ msgstr ""
 "Crea una pagina e aggiungi lo shortcode [almgr_asset_list]. Questa diventerà "
 "il tuo catalogo di risorse."
 
-#: admin/plugin-main-page.php:98
+#: admin/plugin-main-page.php:99
 msgid ""
 "Create a second page and add the [almgr_asset_view] shortcode. This becomes "
 "the asset detail view."
 msgstr ""
 "Crea una seconda pagina e aggiungi lo shortcode [almgr_asset_view]. Questa "
 "diventerà la vista dei dettagli dell'asset."
+
+#: admin/plugin-main-page.php:100
+msgid ""
+"Create a third page and add the [almgr_asset_history] shortcode. This "
+"becomes the full history page used by the \"View full history\" link for "
+"operators."
+msgstr ""
+"Crea una terza pagina e aggiungi lo shortcode [almgr_asset_history]. Questa "
+"diventerà la pagina della cronologia completa usata dal link \"Vedi "
+"cronologia completa\" per gli operatori."
 
 #: admin/almgr-tools-page.php:192 admin/almgr-tools-page.php:400
 msgid "create_only"
@@ -717,11 +795,11 @@ msgstr "Creato"
 msgid "CSV file"
 msgstr "File CSV"
 
-#: templates/shortcodes/asset-view.php:176
+#: templates/shortcodes/asset-view.php:183
 msgid "Current owner"
 msgstr "Proprietario corrente"
 
-#: admin/almgr-settings-page.php:274
+#: admin/almgr-settings-page.php:321
 msgid ""
 "Customize the subject and body of each notification email. Placeholders in "
 "curly braces are replaced at send time. Leave a field empty to use the "
@@ -731,14 +809,18 @@ msgstr ""
 "tra parentesi graffe vengono sostituiti al momento dell'invio. Lascia un "
 "campo vuoto per usare il testo predefinito."
 
-#: templates/shortcodes/asset-view.php:409
-#: templates/shortcodes/asset-view.php:456
+#: templates/shortcodes/asset-view.php:479
+#: templates/shortcodes/asset-view.php:526
 msgid "Date"
 msgstr "Data"
 
-#: admin/almgr-settings-page.php:886
+#: admin/almgr-settings-page.php:1026
 msgid "Debug — all events"
 msgstr "Debug — tutti gli eventi"
+
+#: admin/almgr-settings-page.php:858
+msgid "Default kit filter"
+msgstr "Filtro di default del kit"
 
 #: admin/almgr-tools-page.php:100
 msgid "Default terms loaded successfully."
@@ -751,21 +833,23 @@ msgstr "Delimitatore: punto e virgola (;)."
 #: admin/almgr-tools-page.php:368
 msgid "Delimiter: semicolon (;). Existing assets are skipped in this MVP."
 msgstr ""
-"Delimitatore: punto e virgola (;). Le risorse già esistenti vengono saltate."
+"Delimitatore: punto e virgola (;). Le risorse già esistenti vengono saltate "
+"in questo MVP.Delimitatore: punto e virgola (;). Le risorse già esistenti "
+"vengono saltate."
 
-#: templates/shortcodes/asset-view.php:682
+#: templates/shortcodes/asset-view.php:752
 msgid "Describe the reason for restoring this asset..."
 msgstr "Descrivi il motivo del ripristino di questa risorsa..."
 
-#: templates/shortcodes/asset-view.php:623
+#: templates/shortcodes/asset-view.php:693
 msgid "Describe the reason for this state change..."
 msgstr "Descrivi il motivo di questo cambio di stato..."
 
-#: admin/almgr-settings-page.php:1044 admin/plugin-main-page.php:115
+#: admin/almgr-settings-page.php:1184 admin/plugin-main-page.php:117
 msgid "Description"
 msgstr "Descrizione"
 
-#: admin/almgr-settings-page.php:785
+#: admin/almgr-settings-page.php:925
 msgid "Description snippet length"
 msgstr "Lunghezza estratto descrizione"
 
@@ -774,32 +858,29 @@ msgstr "Lunghezza estratto descrizione"
 msgid "Dimensions"
 msgstr "Dimensioni"
 
-#: includes/class-almgr-loan-manager.php:1530
+#: includes/class-almgr-loan-manager.php:1780
 msgid "Direct asset assignment is currently disabled."
 msgstr "L'assegnazione diretta delle risorse è attualmente disabilitata."
 
-#: admin/almgr-settings-page.php:31
+#: admin/almgr-settings-page.php:32
 msgid "Direct Assignment"
 msgstr "Assegnamento diretto"
 
-#: plugin-config.php:148 templates/shortcodes/asset-view.php:504
-#: templates/shortcodes/asset-view.php:508
+#: plugin-config.php:165 admin/almgr-settings-page.php:251
+#: templates/shortcodes/asset-view.php:574
+#: templates/shortcodes/asset-view.php:578
 msgid "Direct assignment"
 msgstr "Assegnamento diretto"
 
-#: admin/almgr-settings-page.php:464
-msgid "Direct Assignment Settings"
-msgstr "Impostazioni assegnamento diretto"
-
-#: admin/almgr-settings-page.php:50
+#: admin/almgr-settings-page.php:51
 msgid "Direct assignment — to assignee"
 msgstr "Assegnamento diretto — al destinatario"
 
-#: admin/almgr-settings-page.php:51
+#: admin/almgr-settings-page.php:52
 msgid "Direct assignment — to previous owner"
 msgstr "Assegnamento diretto — al precedente proprietario"
 
-#: admin/almgr-settings-page.php:439
+#: admin/almgr-settings-page.php:486
 msgid "Direct-assign reason max length"
 msgstr "Lunghezza massima motivo assegnazione diretta"
 
@@ -819,11 +900,11 @@ msgstr "esecuzione simulata"
 msgid "dry_run (simulation)"
 msgstr "dry_run (simulazione)"
 
-#: templates/shortcodes/asset-view.php:670
+#: templates/shortcodes/asset-view.php:740
 msgid "e.g. Room A, shelf 3"
 msgstr "ad esempio, Stanza A, scaffale 3"
 
-#: templates/shortcodes/asset-view.php:611
+#: templates/shortcodes/asset-view.php:681
 msgid "e.g. Room A, shelf 3 or at David's house"
 msgstr "ad esempio, la stanza A, lo scaffale 3 o a casa di David."
 
@@ -835,15 +916,15 @@ msgstr "Modifica risorsa"
 msgid "Email"
 msgstr "Email"
 
-#: admin/almgr-settings-page.php:29
+#: admin/almgr-settings-page.php:30
 msgid "Email Templates"
 msgstr "Template e-mail"
 
-#: admin/almgr-settings-page.php:269
+#: admin/almgr-settings-page.php:316
 msgid "Email templates can only be modified by administrators."
 msgstr "I Template e-mail possono essere modificati solo dagli amministratori."
 
-#: admin/plugin-main-page.php:125
+#: admin/plugin-main-page.php:127
 msgid ""
 "Embeds the detail view for a single asset. On classic themes this is only "
 "needed for custom layouts; on block themes it is required."
@@ -852,44 +933,59 @@ msgstr ""
 "necessario solo per i layout personalizzati; nei temi a blocchi è "
 "obbligatorio."
 
-#: admin/plugin-main-page.php:121
+#: admin/plugin-main-page.php:123
 msgid ""
 "Embeds the full asset catalog with search filters into any page or post."
 msgstr ""
 "Integra l'intero catalogo di risorse con filtri di ricerca in qualsiasi "
 "pagina o articolo."
 
-#: admin/almgr-settings-page.php:855
+#: admin/plugin-main-page.php:131
+msgid ""
+"Embeds the full loan history page for a selected asset. Operator-only. "
+"Assign the page in Settings → Frontend; on classic themes the plugin applies "
+"a full-width layout automatically."
+msgstr ""
+"Incorpora la pagina della cronologia completa dei prestiti per una risorsa "
+"selezionata. Solo per operatori. Assegna la pagina in Impostazioni → "
+"Frontend; nei temi classici il plugin applica automaticamente un layout a "
+"larghezza intera."
+
+#: admin/almgr-settings-page.php:995
 msgid "Enable ALM logging"
 msgstr "Abilita il logging ALM"
 
-#: admin/almgr-settings-page.php:468
+#: admin/almgr-settings-page.php:273
+msgid "Enable contact form"
+msgstr "Abilita il modulo di contatto"
+
+#: admin/almgr-settings-page.php:537
 msgid "Enable direct assignment"
 msgstr "Abilita l'assegnamento diretto"
 
-#: admin/almgr-settings-page.php:334
+#: admin/almgr-settings-page.php:381
 msgid "Enable loan requests"
 msgstr "Abilita richieste di prestito"
 
-#: admin/almgr-settings-page.php:169
+#: admin/almgr-settings-page.php:172
 msgid "Enable notifications"
 msgstr "Abilita notifiche"
 
-#: admin/almgr-settings-page.php:831
+#: admin/almgr-settings-page.php:971
 msgid "Enable QR code search"
 msgstr "Abilita la ricerca per QR code"
 
-#: admin/almgr-settings-page.php:986
+#: admin/almgr-settings-page.php:1126
 msgid "Enable REST API"
 msgstr "Abilita REST API"
 
-#: admin/almgr-settings-page.php:998
+#: admin/almgr-settings-page.php:1138
 #, fuzzy
 #| msgid "Enable the ALM JSON API endpoints under /almgr/v1/."
 msgid "Enable the ALM JSON API endpoints under /wp-json/almgr/v1/."
 msgstr "Abilita gli endpoint JSON API di ALM sotto /almgr/v1/."
 
-#: admin/almgr-settings-page.php:1043
+#: admin/almgr-settings-page.php:1183
 msgid "Endpoint"
 msgstr "Endpoint"
 
@@ -897,7 +993,11 @@ msgstr "Endpoint"
 msgid "error"
 msgstr "errore"
 
-#: admin/almgr-settings-page.php:889
+#: includes/class-almgr-frontend-manager.php:315
+msgid "Error while sending. Please try again."
+msgstr "Errore durante l'invio. Riprova."
+
+#: admin/almgr-settings-page.php:1029
 msgid "Error — errors only"
 msgstr "Error — solo errori"
 
@@ -905,6 +1005,12 @@ msgstr "Error — solo errori"
 #: admin/almgr-tools-page.php:477 admin/almgr-tools-page.php:492
 msgid "Errors"
 msgstr "Errori"
+
+#. %s: comma-separated list of component names with exclusion reasons
+#: includes/class-almgr-loan-manager.php:1322
+#, php-format
+msgid "Excluded components: %s."
+msgstr "Componenti esclusi: %s."
 
 #: admin/almgr-tools-page.php:205 admin/almgr-tools-page.php:411
 msgid "execute (write changes)"
@@ -914,7 +1020,7 @@ msgstr "esegui (applica modifiche)"
 msgid "Execution mode"
 msgstr "Modalità di esecuzione"
 
-#: templates/shortcodes/asset-view.php:548
+#: templates/shortcodes/asset-view.php:618
 msgid "Explain the reason for this assignment..."
 msgstr "Spiega il motivo di questo assegnamento..."
 
@@ -945,6 +1051,7 @@ msgstr "Esporta utenti CSV"
 #: admin/almgr-tools-page.php:591
 msgid "Export users to CSV with strict columns compatible with users import."
 msgstr ""
+"Esporta gli utenti in CSV con colonne compatibili con l'importazione utenti."
 "Esporta gli utenti in CSV con colonne rigorose compatibili con l'import "
 "utenti."
 
@@ -961,11 +1068,17 @@ msgstr "Intestazione CSV esportata:"
 msgid "External code"
 msgstr "Codice esterno"
 
-#: assets/js/frontend-assets.js:1162
+#. 1: component post ID, 2: kit post ID
+#: includes/class-almgr-loan-manager.php:2485
+#, php-format
+msgid "Failed to add component %1$d to kit %2$d."
+msgstr "Impossibile aggiungere il componente %1$d al kit %2$d."
+
+#: assets/js/frontend-assets.js:1181
 msgid "Failed to approve loan request. Please try again."
 msgstr "Impossibile approvare la richiesta di prestito. Riprova."
 
-#: assets/js/frontend-assets.js:1170
+#: assets/js/frontend-assets.js:1189
 msgid "Failed to assign asset. Please try again."
 msgstr "Impossibile assegnare la risorsa. Riprova."
 
@@ -978,7 +1091,7 @@ msgid "Failed to delete loan request."
 msgstr "Eliminazione della richiesta di prestito non riuscita."
 
 #. %d: loan request ID
-#: includes/class-almgr-loan-manager.php:1460
+#: includes/class-almgr-loan-manager.php:1710
 msgid "Failed to delete request ID %d."
 msgstr "Impossibile eliminare la richiesta ID %d."
 
@@ -987,30 +1100,31 @@ msgid "Failed to insert history record."
 msgstr "Inserimento del record nello storico non riuscito."
 
 #. %d: loan request ID
-#: includes/class-almgr-loan-manager.php:1443
+#: includes/class-almgr-loan-manager.php:1693
 msgid "Failed to log cancellation for request ID %d."
 msgstr "Impossibile registrare l'annullamento per la richiesta ID %d."
 
-#: includes/class-almgr-loan-manager.php:1868
-#: includes/class-almgr-loan-manager.php:1902
-#: includes/class-almgr-loan-manager.php:2153
+#: includes/class-almgr-loan-manager.php:2264
+#: includes/class-almgr-loan-manager.php:2300
+#: includes/class-almgr-loan-manager.php:2611
 msgid "Failed to log history entry for component."
 msgstr "Registrazione della voce nello storico per il componente non riuscita."
 
-#: includes/class-almgr-loan-manager.php:1219
-#: includes/class-almgr-loan-manager.php:1696
+#: includes/class-almgr-loan-manager.php:1456
+#: includes/class-almgr-loan-manager.php:1950
 msgid "Failed to log history entry for kit component."
 msgstr ""
+"Impossibile registrare la voce di storico per il componente del kit."
 "Impossibile registrare la voce nella cronologia per il componente del kit."
 
-#: includes/class-almgr-loan-manager.php:1204
-#: includes/class-almgr-loan-manager.php:1681
-#: includes/class-almgr-loan-manager.php:1858
-#: includes/class-almgr-loan-manager.php:1879
-#: includes/class-almgr-loan-manager.php:1892
-#: includes/class-almgr-loan-manager.php:1922
-#: includes/class-almgr-loan-manager.php:2143
-#: includes/class-almgr-loan-manager.php:2172
+#: includes/class-almgr-loan-manager.php:1441
+#: includes/class-almgr-loan-manager.php:1935
+#: includes/class-almgr-loan-manager.php:2255
+#: includes/class-almgr-loan-manager.php:2278
+#: includes/class-almgr-loan-manager.php:2291
+#: includes/class-almgr-loan-manager.php:2327
+#: includes/class-almgr-loan-manager.php:2600
+#: includes/class-almgr-loan-manager.php:2642
 msgid "Failed to log history entry."
 msgstr "Impossibile registrare la voce nello storico."
 
@@ -1018,44 +1132,58 @@ msgstr "Impossibile registrare la voce nello storico."
 msgid "Failed to reject loan request."
 msgstr "Impossibile rifiutare la richiesta di prestito."
 
-#: assets/js/frontend-assets.js:1158
+#: assets/js/frontend-assets.js:1177
 msgid "Failed to reject loan request. Please try again."
 msgstr "Impossibile rifiutare la richiesta di prestito. Riprova."
 
-#: assets/js/frontend-assets.js:1064
+#: assets/js/frontend-assets.js:1083
 msgid "Failed to reject request. Please try again."
 msgstr "Impossibile rifiutare la richiesta. Riprova."
 
-#: assets/js/frontend-assets.js:1178
+#. 1: component post ID, 2: kit post ID
+#: includes/class-almgr-loan-manager.php:2450
+#, php-format
+msgid "Failed to remove component %1$d from kit %2$d."
+msgstr "Impossibile rimuovere il componente %1$d dal kit %2$d."
+
+#: assets/js/frontend-assets.js:1197
 msgid "Failed to restore asset. Please try again."
 msgstr "Ripristino della risorsa non riuscito. Riprova."
 
-#: assets/js/frontend-assets.js:1166
+#: assets/js/frontend-assets.js:1185
 msgid "Failed to send loan request. Please try again."
 msgstr "Impossibile inviare la richiesta di prestito. Riprova."
 
+#: includes/class-almgr-contact-manager.php:164
+msgid "Failed to send the message. Please try again in a moment."
+msgstr "Invio del messaggio fallito. Riprova tra qualche istante."
+
 #. %d: asset post ID
-#: includes/class-almgr-loan-manager.php:1282
+#: includes/class-almgr-loan-manager.php:1522
 msgid "Failed to set owner for asset ID %d."
 msgstr "Impossibile impostare il proprietario per la risorsa ID %d."
 
 #. 1: asset post ID, 2: taxonomy error message
-#: includes/class-almgr-loan-manager.php:1318
+#: includes/class-almgr-loan-manager.php:1558
 #, php-format
 #| msgid "Failed to set state for asset ID %d: %s"
 msgid "Failed to set state for asset ID %1$d: %2$s"
 msgstr "Impossibile impostare lo stato per la risorsa ID %1$d: %2$s"
 
-#: assets/js/frontend-assets.js:1174
+#: assets/js/frontend-assets.js:1193
 msgid "Failed to update asset state. Please try again."
 msgstr "Aggiornamento dello stato della risorsa non riuscito. Riprova."
 
-#: includes/class-almgr-loan-manager.php:1189
+#: includes/class-almgr-loan-manager.php:1420
 msgid "Failed to update request status."
 msgstr "Impossibile aggiornare lo stato della richiesta."
 
-#: includes/class-almgr-tools-manager.php:657
-#: includes/class-almgr-tools-manager.php:1316
+#: includes/class-almgr-contact-manager.php:86
+msgid "Feature disabled."
+msgstr "Funzionalità disabilitata."
+
+#: includes/class-almgr-tools-manager.php:667
+#: includes/class-almgr-tools-manager.php:1326
 msgid "File upload failed. Please try again."
 msgstr "Caricamento file non riuscito. Riprova."
 
@@ -1063,28 +1191,29 @@ msgstr "Caricamento file non riuscito. Riprova."
 msgid "Filter"
 msgstr "Filtro"
 
-#: admin/almgr-settings-page.php:718
+#: admin/almgr-settings-page.php:842
 msgid "Filters open by default"
 msgstr "Filtri aperti per impostazione predefinita"
 
-#: includes/class-almgr-tools-manager.php:850
+#: includes/class-almgr-tools-manager.php:860
 msgid "First_Name and Last_Name cannot be empty after sanitization."
 msgstr ""
-"First_Name e Last_Name non possono essere vuoti dopo la sanitizzazione."
+"Nome e Cognome non possono essere vuoti dopo la sanitizzazione.First_Name e "
+"Last_Name non possono essere vuoti dopo la sanitizzazione."
 
-#: admin/almgr-settings-page.php:124
+#: admin/almgr-settings-page.php:127
 msgid "From address"
 msgstr "Indirizzo mittente"
 
-#: admin/almgr-settings-page.php:103
+#: admin/almgr-settings-page.php:106
 msgid "From name"
 msgstr "Nome mittente"
 
-#: admin/almgr-settings-page.php:26
+#: admin/almgr-settings-page.php:27
 msgid "Frontend"
 msgstr "Frontend"
 
-#: templates/shortcodes/asset-view.php:139
+#: templates/shortcodes/asset-view.php:146
 msgid "Full description"
 msgstr "Descrizione completa"
 
@@ -1097,12 +1226,12 @@ msgid "GitHub repository"
 msgstr "GitHub repository"
 
 #. %s: link to WP admin profile page
-#: admin/almgr-settings-page.php:1015
+#: admin/almgr-settings-page.php:1155
 #, php-format
 msgid "Go to %s → Application Passwords."
 msgstr "Vai su %s → Password applicazione."
 
-#: plugin-config.php:117
+#: plugin-config.php:130
 msgid ""
 "Hello {ASSIGNEE_NAME},\n"
 "\n"
@@ -1124,7 +1253,7 @@ msgstr ""
 "\n"
 "-- ALM"
 
-#: plugin-config.php:125
+#: plugin-config.php:138
 msgid ""
 "Hello {BORROWER_NAME},\n"
 "\n"
@@ -1148,7 +1277,7 @@ msgstr ""
 "\n"
 "-- ALM"
 
-#: plugin-config.php:121
+#: plugin-config.php:134
 msgid ""
 "Hello {PREV_OWNER_NAME},\n"
 "\n"
@@ -1172,7 +1301,7 @@ msgstr ""
 "\n"
 "-- ALM"
 
-#: plugin-config.php:105
+#: plugin-config.php:118
 msgid ""
 "Hello {REQUESTER_NAME},\n"
 "\n"
@@ -1190,7 +1319,7 @@ msgstr ""
 "\n"
 "-- ALM"
 
-#: plugin-config.php:113
+#: plugin-config.php:126
 msgid ""
 "Hello {REQUESTER_NAME},\n"
 "\n"
@@ -1210,7 +1339,7 @@ msgstr ""
 "\n"
 "-- ALM"
 
-#: plugin-config.php:109
+#: plugin-config.php:122
 msgid ""
 "Hello {REQUESTER_NAME},\n"
 "\n"
@@ -1232,7 +1361,7 @@ msgstr ""
 "\n"
 "-- ALM"
 
-#: plugin-config.php:97
+#: plugin-config.php:110
 msgid ""
 "Hello {REQUESTER_NAME},\n"
 "\n"
@@ -1252,7 +1381,7 @@ msgstr ""
 "\n"
 "-- ALM"
 
-#: plugin-config.php:101
+#: plugin-config.php:114
 msgid ""
 "Hello,\n"
 "\n"
@@ -1279,7 +1408,7 @@ msgstr ""
 msgid "How It Works"
 msgstr "Come funziona"
 
-#: admin/almgr-settings-page.php:1009
+#: admin/almgr-settings-page.php:1149
 msgid "How to authenticate with the ALM API"
 msgstr "Come autenticarsi con l'API ALM"
 
@@ -1291,6 +1420,15 @@ msgstr "https://github.com/ilclaudio/asset-lending-manager"
 #| msgid "https://www.claudiobattaglino.it/"
 msgid "https://www.claudiobattaglino.it"
 msgstr "https://www.claudiobattaglino.it"
+
+#: admin/almgr-settings-page.php:645
+msgid ""
+"ID of the WordPress user recorded as responsible for automatic operations (e."
+"g. auto-cancellations). Default: 1 (site administrator)."
+msgstr ""
+"ID dell'utente WordPress registrato come responsabile delle operazioni "
+"automatiche (es. cancellazioni automatiche). Predefinito: 1 (amministratore "
+"del sito)."
 
 #: admin/plugin-main-page.php:91
 msgid ""
@@ -1333,21 +1471,23 @@ msgstr "Importa utenti da CSV con validazione rigorosa dell'intestazione."
 #: admin/almgr-tools-page.php:112
 msgid "Import: upload structured CSV files to create or update records."
 msgstr ""
+"Importazione: carica file CSV strutturati per creare o aggiornare i dati."
 "Importazione: carica file CSV strutturati per creare o aggiornare record."
 
 #. %s: link to Frontend settings tab
-#: admin/plugin-main-page.php:103
+#: admin/plugin-main-page.php:105
 #, php-format
 msgid ""
-"In %s, set \"Asset archive page\" to the first page and \"Asset detail "
-"page\" to the second. This ensures all asset links in the catalog point to "
-"the correct detail page."
+"In %s, set \"Asset archive page\" to the first page, \"Asset detail page\" "
+"to the second, and \"Asset history page\" to the third. This ensures all "
+"frontend asset and history links point to the correct pages."
 msgstr ""
-"In %s, imposta \"Pagina archivio risorse\" sulla prima pagina e \"Pagina "
-"dettagli risorsa\" sulla seconda. In questo modo, tutti i collegamenti alle "
-"risorse nel catalogo puntano alla pagina di dettagli corretta."
+"In %s, imposta \"Pagina archivio risorse\" sulla prima pagina, \"Dettaglio "
+"della risorsa\" sulla seconda e \"Pagina cronologia risorsa\" sulla terza. "
+"In questo modo tutti i link frontend alle risorse e alla cronologia puntano "
+"alle pagine corrette."
 
-#: admin/almgr-settings-page.php:887
+#: admin/almgr-settings-page.php:1027
 msgid "Info — informational and above"
 msgstr "Info — informazioni e superiori"
 
@@ -1359,36 +1499,37 @@ msgstr "Intermedio"
 #: includes/class-almgr-loan-manager.php:135
 #: includes/class-almgr-loan-manager.php:278
 #: includes/class-almgr-loan-manager.php:589
-#: includes/class-almgr-loan-manager.php:1541
+#: includes/class-almgr-loan-manager.php:1791
 msgid "Invalid asset ID."
 msgstr "ID risorsa non valido."
 
-#: includes/class-almgr-loan-manager.php:1758
-#: includes/class-almgr-loan-manager.php:2059
+#: includes/class-almgr-contact-manager.php:79
+#: includes/class-almgr-loan-manager.php:2145
+#: includes/class-almgr-loan-manager.php:2511
 msgid "Invalid asset."
 msgstr "Risorsa non valida."
 
-#: includes/class-almgr-loan-manager.php:1545
+#: includes/class-almgr-loan-manager.php:1795
 msgid "Invalid assignee ID."
 msgstr "ID destinatario non valido."
 
 #. %s: expected CSV header with semicolon delimiter.
-#: includes/class-almgr-tools-manager.php:740
-#: includes/class-almgr-tools-manager.php:1410
+#: includes/class-almgr-tools-manager.php:750
+#: includes/class-almgr-tools-manager.php:1420
 #, php-format
 msgid "Invalid CSV header. Expected exactly: %s"
 msgstr "Intestazione CSV non valida. Attesa esattamente: %s"
 
-#: includes/class-almgr-tools-manager.php:808
+#: includes/class-almgr-tools-manager.php:818
 msgid "Invalid email format."
 msgstr "Formato email non valido."
 
-#: includes/class-almgr-tools-manager.php:1561
+#: includes/class-almgr-tools-manager.php:1571
 msgid "Invalid Level. Use an existing level taxonomy slug."
 msgstr "Livello non valido. Usa uno slug esistente della tassonomia livello."
 
-#: includes/class-almgr-tools-manager.php:768
-#: includes/class-almgr-tools-manager.php:1438
+#: includes/class-almgr-tools-manager.php:778
+#: includes/class-almgr-tools-manager.php:1448
 msgid "Invalid number of columns. Use only the ; delimiter."
 msgstr "Numero di colonne non valido. Usa solo il delimitatore ;."
 
@@ -1397,60 +1538,61 @@ msgstr "Numero di colonne non valido. Usa solo il delimitatore ;."
 msgid "Invalid request ID."
 msgstr "ID richiesta non valido."
 
-#: includes/class-almgr-tools-manager.php:1136
+#: includes/class-almgr-tools-manager.php:1146
 msgid "Invalid role. Allowed values are: member, operator."
 msgstr "Ruolo non valido. I valori consentiti sono: member, operator."
 
 #. %s: invalid asset state slug
-#: includes/class-almgr-loan-manager.php:1306
+#: includes/class-almgr-loan-manager.php:1546
 #, php-format
 msgid "Invalid state slug: %s"
 msgstr "Slug dello stato non valido: %s"
 
-#: includes/class-almgr-tools-manager.php:1550
+#: includes/class-almgr-tools-manager.php:1560
 msgid "Invalid State taxonomy term."
 msgstr "Termine di tassonomia stato non valido."
 
-#: includes/class-almgr-tools-manager.php:1541
+#: includes/class-almgr-tools-manager.php:1551
 msgid "Invalid State. Allowed values are: available, maintenance, retired."
 msgstr ""
 "Stato non valido. I valori consentiti sono: available, maintenance, retired."
+"Stato non valido. I valori consentiti sono: available, maintenance, retired."
 
-#: includes/class-almgr-tools-manager.php:1571
+#: includes/class-almgr-tools-manager.php:1581
 msgid "Invalid Structure taxonomy term."
 msgstr "Termine di tassonomia struttura non valido."
 
-#: includes/class-almgr-tools-manager.php:1519
+#: includes/class-almgr-tools-manager.php:1529
 msgid "Invalid Structure. Allowed values are: component, kit."
 msgstr "Struttura non valida. I valori consentiti sono: component, kit."
 
-#: includes/class-almgr-loan-manager.php:1770
+#: includes/class-almgr-loan-manager.php:2157
 msgid "Invalid target state."
 msgstr "Stato di destinazione non valido."
 
-#: includes/class-almgr-tools-manager.php:1471
+#: includes/class-almgr-tools-manager.php:1481
 msgid "Invalid title."
 msgstr "Titolo non valido."
 
-#: includes/class-almgr-tools-manager.php:1530
+#: includes/class-almgr-tools-manager.php:1540
 msgid "Invalid Type. Use an existing type taxonomy slug."
 msgstr "Tipo non valido. Usa uno slug esistente della tassonomia tipo."
 
-#: includes/class-almgr-tools-manager.php:670
-#: includes/class-almgr-tools-manager.php:1329
+#: includes/class-almgr-tools-manager.php:680
+#: includes/class-almgr-tools-manager.php:1339
 msgid "Invalid uploaded file source."
 msgstr "Sorgente del file caricato non valida."
 
-#: includes/class-almgr-tools-manager.php:667
-#: includes/class-almgr-tools-manager.php:1326
+#: includes/class-almgr-tools-manager.php:677
+#: includes/class-almgr-tools-manager.php:1336
 msgid "Invalid uploaded file."
 msgstr "File caricato non valido."
 
-#: includes/class-almgr-tools-manager.php:796
+#: includes/class-almgr-tools-manager.php:806
 msgid "Invalid username format."
 msgstr "Formato username non valido."
 
-#: includes/class-almgr-tools-manager.php:1597
+#: includes/class-almgr-tools-manager.php:1607
 msgid "Invalid Wp_Status. Allowed values are: publish, draft."
 msgstr "Wp_Status non valido. I valori consentiti sono: publish, draft."
 
@@ -1464,7 +1606,7 @@ msgid "Kit"
 msgstr "Kit"
 
 #. %s: kit title.
-#: includes/class-almgr-tools-manager.php:1667
+#: includes/class-almgr-tools-manager.php:1677
 #, php-format
 msgid "Kit \"%s\" cannot include itself."
 msgstr "Il kit \"%s\" non può includere se stesso."
@@ -1473,13 +1615,13 @@ msgstr "Il kit \"%s\" non può includere se stesso."
 msgid "Kit membership"
 msgstr "Appartenenza al Kit"
 
-#: admin/almgr-settings-page.php:1033
+#: admin/almgr-settings-page.php:1173
 msgid "Learn more"
 msgstr "Scopri di più"
 
 #: templates/shortcodes/asset-list.php:161
 #: templates/shortcodes/asset-list.php:281
-#: templates/shortcodes/asset-view.php:117
+#: templates/shortcodes/asset-view.php:124
 msgid "Level"
 msgstr "Livello"
 
@@ -1488,24 +1630,41 @@ msgstr "Livello"
 msgid "Line"
 msgstr "Riga"
 
-#: admin/almgr-settings-page.php:248
-msgid "Loan confirmation"
-msgstr "Conferma prestito"
+#: admin/almgr-settings-page.php:657
+msgid ""
+"Link the plugin to the WordPress pages you created. With block themes (Site "
+"Editor), you must set the pages here; with classic themes the plugin handles "
+"them automatically."
+msgstr ""
+"Collega il plugin alle pagine WordPress che hai creato. Con i temi a blocchi "
+"(Site Editor) devi impostare le pagine qui; con i temi classici il plugin le "
+"gestisce automaticamente."
 
-#: templates/shortcodes/asset-view.php:702
-#: templates/shortcodes/asset-view.php:706
+#: templates/shortcodes/asset-view.php:772
+#: templates/shortcodes/asset-view.php:776
 msgid "Loan history"
 msgstr "Storico dei prestiti"
 
-#: admin/almgr-settings-page.php:350
+#: templates/shortcodes/asset-history.php:39
+#: templates/shortcodes/partials/asset-history-table.php:14
+msgid "Loan history entries"
+msgstr "Voci della cronologia prestiti"
+
+#. %s: asset title
+#: templates/shortcodes/asset-history.php:36
+#, php-format
+msgid "Loan history entries for %s"
+msgstr "Voci della cronologia prestiti per %s"
+
+#: admin/almgr-settings-page.php:397
 msgid "Loan Limits"
 msgstr "Limiti prestiti"
 
-#: templates/shortcodes/asset-view.php:299
+#: templates/shortcodes/asset-view.php:306
 msgid "Loan request"
 msgstr "Richiesta di prestito"
 
-#: includes/class-almgr-loan-manager.php:1241 assets/js/frontend-assets.js:1160
+#: includes/class-almgr-loan-manager.php:1480 assets/js/frontend-assets.js:1179
 msgid "Loan request approved successfully."
 msgstr "Richiesta di prestito approvata con successo."
 
@@ -1513,19 +1672,20 @@ msgstr "Richiesta di prestito approvata con successo."
 msgid "Loan request approved successfully. The page will reload."
 msgstr ""
 "Richiesta di prestito approvata con successo. La pagina verrà ricaricata."
+"Richiesta di prestito approvata con successo. La pagina verrà ricaricata."
 
-#: admin/almgr-settings-page.php:234
+#: admin/almgr-settings-page.php:237
 msgid "Loan request decision"
 msgstr "Decisione sulla richiesta di prestito"
 
 #: includes/class-almgr-loan-manager.php:319
 #: includes/class-almgr-loan-manager.php:440
 #: includes/class-almgr-loan-manager.php:608
-#: includes/class-almgr-loan-manager.php:1142
+#: includes/class-almgr-loan-manager.php:1374
 msgid "Loan request not found."
 msgstr "Richiesta di prestito non trovata."
 
-#: includes/class-almgr-loan-manager.php:372 assets/js/frontend-assets.js:1156
+#: includes/class-almgr-loan-manager.php:372 assets/js/frontend-assets.js:1175
 msgid "Loan request rejected successfully."
 msgstr "Richiesta di prestito rifiutata con successo."
 
@@ -1533,28 +1693,28 @@ msgstr "Richiesta di prestito rifiutata con successo."
 msgid "Loan request sent successfully!"
 msgstr "Richiesta di prestito inviata con successo!"
 
-#: assets/js/frontend-assets.js:1164
+#: assets/js/frontend-assets.js:1183
 msgid "Loan request sent successfully."
 msgstr "Richiesta di prestito inviata con successo."
 
-#: admin/almgr-settings-page.php:189
+#: admin/almgr-settings-page.php:192
 msgid "Loan request submitted"
 msgstr "Richiesta di prestito inviata"
 
-#: admin/almgr-settings-page.php:46
+#: admin/almgr-settings-page.php:47
 msgid "Loan request — to operator"
 msgstr "Richiesta di prestito — all'operatore"
 
-#: admin/almgr-settings-page.php:45
+#: admin/almgr-settings-page.php:46
 msgid "Loan request — to requester"
 msgstr "Richiesta di prestito — al richiedente"
 
-#: admin/almgr-settings-page.php:330
+#: admin/almgr-settings-page.php:377
 msgid "Loan Requests"
 msgstr "Richieste di prestito"
 
-#: templates/shortcodes/asset-view.php:388
-#: templates/shortcodes/asset-view.php:392
+#: templates/shortcodes/asset-view.php:458
+#: templates/shortcodes/asset-view.php:462
 msgid "Loan requests"
 msgstr "Richieste di prestito"
 
@@ -1564,7 +1724,7 @@ msgstr "Richieste di prestito"
 msgid "Loan requests are currently disabled."
 msgstr "Le richieste di prestito sono attualmente disabilitate."
 
-#: admin/almgr-settings-page.php:30
+#: admin/almgr-settings-page.php:31
 msgid "Loan Rules"
 msgstr "Regole prestiti"
 
@@ -1573,38 +1733,38 @@ msgstr "Regole prestiti"
 msgid "Location"
 msgstr "Locazione"
 
-#: templates/shortcodes/asset-view.php:602
-#: templates/shortcodes/asset-view.php:661
+#: templates/shortcodes/asset-view.php:672
+#: templates/shortcodes/asset-view.php:731
 msgid "Location (required):"
 msgstr "Locazione (obbligatoria):"
 
-#: includes/class-almgr-loan-manager.php:1762
-#: includes/class-almgr-loan-manager.php:2063
+#: includes/class-almgr-loan-manager.php:2149
+#: includes/class-almgr-loan-manager.php:2515
 msgid "Location is required."
 msgstr "La locazione è richiesta."
 
-#: includes/class-almgr-loan-manager.php:1765
-#: includes/class-almgr-loan-manager.php:2066
+#: includes/class-almgr-loan-manager.php:2152
+#: includes/class-almgr-loan-manager.php:2518
 msgid "Location must not exceed 255 characters."
 msgstr "La locazione non deve superare i 255 caratteri."
 
-#: admin/almgr-settings-page.php:924
+#: admin/almgr-settings-page.php:1064
 msgid "Log email events"
 msgstr "Registra eventi email"
 
-#: admin/almgr-settings-page.php:874
+#: admin/almgr-settings-page.php:1014
 msgid "Log level"
 msgstr "Livello di log"
 
-#: admin/almgr-settings-page.php:33 admin/almgr-settings-page.php:851
+#: admin/almgr-settings-page.php:34 admin/almgr-settings-page.php:991
 msgid "Logging"
 msgstr "Logging"
 
-#: admin/almgr-settings-page.php:644
+#: admin/almgr-settings-page.php:760
 msgid "Login redirect page"
 msgstr "Pagina di reindirizzamento al login"
 
-#: admin/almgr-settings-page.php:669
+#: admin/almgr-settings-page.php:789
 msgid "Logout redirect page"
 msgstr "Pagina di reindirizzamento al logout"
 
@@ -1617,7 +1777,7 @@ msgstr "Rivista"
 msgid "Maintenance"
 msgstr "In manutenzione"
 
-#: templates/shortcodes/asset-view.php:689
+#: templates/shortcodes/asset-view.php:759
 msgid "Make available"
 msgstr "Rendi disponibile"
 
@@ -1626,15 +1786,15 @@ msgstr "Rendi disponibile"
 msgid "Manufacturer"
 msgstr "Marca"
 
-#: includes/class-almgr-tools-manager.php:1583
+#: includes/class-almgr-tools-manager.php:1593
 msgid "Manufacturer and Model cannot be empty after sanitization."
 msgstr "Produttore e modello non possono essere vuoti dopo la sanificazione."
 
-#: admin/almgr-settings-page.php:906
+#: admin/almgr-settings-page.php:1046
 msgid "Mask personal data in logs"
 msgstr "Maschera i dati personali nei log"
 
-#: admin/almgr-settings-page.php:184
+#: admin/almgr-settings-page.php:187
 msgid ""
 "Master switch. When disabled, no emails are sent regardless of other "
 "settings."
@@ -1642,15 +1802,19 @@ msgstr ""
 "Interruttore generale. Se disabilitato, nessuna email viene inviata "
 "indipendentemente dalle altre impostazioni."
 
-#: admin/almgr-settings-page.php:355
+#: admin/almgr-settings-page.php:402
 msgid "Max active loans per user"
 msgstr "Max prestiti attivi per utente"
 
-#: admin/almgr-settings-page.php:764
+#: admin/almgr-settings-page.php:290
+msgid "Max message length"
+msgstr "Lunghezza massima del messaggio"
+
+#: admin/almgr-settings-page.php:904
 msgid "Max results"
 msgstr "Risultati massimi"
 
-#: admin/almgr-settings-page.php:410
+#: admin/almgr-settings-page.php:457
 msgid ""
 "Maximum character length of the message a member writes when submitting a "
 "loan request. Set to 0 for unlimited."
@@ -1658,7 +1822,15 @@ msgstr ""
 "Lunghezza massima in caratteri del messaggio che un socio scrive inviando "
 "una richiesta di prestito. Impostare a 0 per illimitato."
 
-#: admin/almgr-settings-page.php:454
+#: admin/almgr-settings-page.php:523
+msgid ""
+"Maximum character length of the notes field when changing an asset state (to "
+"maintenance, return, restore). Set to 0 for unlimited."
+msgstr ""
+"Lunghezza massima in caratteri del campo note durante il cambio di stato "
+"(manutenzione, reso, ripristino). Impostare a 0 per illimitato."
+
+#: admin/almgr-settings-page.php:501
 msgid ""
 "Maximum character length of the reason field when performing a direct "
 "assignment. Set to 0 for unlimited."
@@ -1666,7 +1838,7 @@ msgstr ""
 "Lunghezza massima in caratteri del campo motivo durante un assegnamento "
 "diretto. Impostare a 0 per illimitato."
 
-#: admin/almgr-settings-page.php:432
+#: admin/almgr-settings-page.php:479
 msgid ""
 "Maximum character length of the rejection reason an operator enters when "
 "declining a request. Set to 0 for unlimited."
@@ -1674,7 +1846,7 @@ msgstr ""
 "Lunghezza massima in caratteri del motivo di rifiuto che un operatore "
 "inserisce quando declina una richiesta. Impostare a 0 per illimitato."
 
-#: admin/almgr-settings-page.php:368
+#: admin/almgr-settings-page.php:415
 msgid ""
 "Maximum number of active loans a single user can hold simultaneously. Set to "
 "0 for unlimited."
@@ -1682,7 +1854,15 @@ msgstr ""
 "Numero massimo di prestiti attivi che un singolo utente può avere "
 "contemporaneamente. Impostare a 0 per illimitato."
 
-#: admin/almgr-settings-page.php:778
+#: admin/almgr-settings-page.php:304
+msgid ""
+"Maximum number of characters allowed in the contact message. Minimum 50, "
+"maximum 2000. Default: 500."
+msgstr ""
+"Numero massimo di caratteri consentiti nel messaggio di contatto. Minimo 50, "
+"massimo 2000. Valore predefinito: 500."
+
+#: admin/almgr-settings-page.php:918
 msgid ""
 "Maximum number of suggestions returned by the autocomplete endpoint. Default:"
 " 5."
@@ -1694,8 +1874,8 @@ msgstr ""
 msgid "Maximum size: 1MB."
 msgstr "Dimensione massima: 1MB."
 
-#: admin/almgr-settings-page.php:493
-#: includes/class-almgr-autocomplete-manager.php:283
+#: admin/almgr-settings-page.php:562
+#: includes/class-almgr-autocomplete-manager.php:343
 #: includes/class-almgr-role-manager.php:73
 msgid "Member"
 msgstr "Socio"
@@ -1708,7 +1888,7 @@ msgstr "member"
 msgid "Member not found."
 msgstr "Membro non trovato."
 
-#: admin/almgr-settings-page.php:344
+#: admin/almgr-settings-page.php:391
 msgid ""
 "Members can submit loan requests. When disabled, assets can only change "
 "ownership via direct assignment by an operator."
@@ -1724,29 +1904,46 @@ msgstr "Kit di appartenenza"
 
 #: admin/almgr-tools-page.php:293 admin/almgr-tools-page.php:320
 #: admin/almgr-tools-page.php:498 admin/almgr-tools-page.php:529
-#: templates/shortcodes/asset-view.php:408
-#: templates/shortcodes/asset-view.php:436
-#: templates/shortcodes/asset-view.php:759
-#: templates/shortcodes/asset-view.php:804
+#: templates/shortcodes/asset-view.php:478
+#: templates/shortcodes/asset-view.php:506
+#: templates/shortcodes/partials/asset-history-table.php:53
+#: templates/shortcodes/partials/asset-history-table.php:92
 msgid "Message"
 msgstr "Messaggio"
 
-#: templates/shortcodes/asset-view.php:324
+#: includes/class-almgr-contact-manager.php:96
+msgid "Message cannot be empty."
+msgstr "Il messaggio non può essere vuoto."
+
+#: templates/shortcodes/asset-view.php:331
 msgid "Message for the current owner:"
 msgstr "Messaggio per l'attuale proprietario:"
 
-#: admin/almgr-settings-page.php:390
+#: admin/almgr-settings-page.php:437
 msgid "Message Length Limits"
 msgstr "Limiti lunghezza messaggi"
 
-#: admin/almgr-settings-page.php:743
+#: includes/class-almgr-contact-manager.php:158
+msgid ""
+"Message sent. A copy has been delivered to your registered email address."
+msgstr ""
+"Messaggio inviato. Una copia è stata recapitata al tuo indirizzo email "
+"registrato."
+
+#: includes/class-almgr-contact-manager.php:103
+msgid "Message too long."
+msgstr "Messaggio troppo lungo."
+
+#: admin/almgr-settings-page.php:883
 msgid "Minimum characters"
 msgstr "Caratteri minimi"
 
-#: admin/almgr-settings-page.php:757
+#: admin/almgr-settings-page.php:897
 msgid "Minimum characters typed before autocomplete activates. Default: 3."
 msgstr ""
-"Caratteri minimi digitati prima che l'autocomplete si attivi. Predefinito: 3."
+"Numero minimo di caratteri digitati prima che l'autocompletamento si attivi. "
+"Predefinito: 3.Caratteri minimi digitati prima che l'autocomplete si attivi. "
+"Predefinito: 3."
 
 #: includes/class-almgr-acf-asset-adapter.php:28
 #: includes/class-almgr-asset-manager.php:359
@@ -1760,10 +1957,11 @@ msgstr "Montatura"
 #: admin/almgr-tools-page.php:401
 msgid "MVP behavior: existing assets are skipped (no updates)."
 msgstr ""
-"Comportamento attuale: le risorse esistenti vengono saltate (nessun "
-"aggiornamento)."
+"Comportamento MVP: le risorse già esistenti vengono saltate (nessun "
+"aggiornamento).Comportamento attuale: le risorse esistenti vengono saltate "
+"(nessun aggiornamento)."
 
-#: admin/almgr-settings-page.php:219
+#: admin/almgr-settings-page.php:222
 msgid "Never"
 msgstr "Mai"
 
@@ -1771,11 +1969,12 @@ msgstr "Mai"
 msgid "New Asset"
 msgstr "Nuova risorsa"
 
+#: templates/shortcodes/asset-history.php:145
 #: templates/shortcodes/asset-list.php:321
 msgid "Next page"
 msgstr "Pagina successiva"
 
-#: templates/shortcodes/asset-view.php:257
+#: templates/shortcodes/asset-view.php:264
 msgid "No additional details available."
 msgstr "Non sono disponibili ulteriori dettagli."
 
@@ -1791,7 +1990,7 @@ msgstr "Nessuna risorsa nel cestino"
 msgid "No assets found."
 msgstr "Nessuna risorsa trovata."
 
-#: includes/class-almgr-tools-manager.php:1026
+#: includes/class-almgr-tools-manager.php:1036
 msgid "No changes required."
 msgstr "Nessuna modifica richiesta."
 
@@ -1799,11 +1998,12 @@ msgstr "Nessuna modifica richiesta."
 msgid "No import errors are available for download."
 msgstr "Nessun errore di importazione disponibile per il download."
 
-#: templates/shortcodes/asset-view.php:830
+#: templates/shortcodes/asset-history.php:154
+#: templates/shortcodes/asset-view.php:826
 msgid "No loan history available for this asset."
 msgstr "Nessuno storico prestiti disponibile per questa risorsa."
 
-#: templates/shortcodes/asset-view.php:491
+#: templates/shortcodes/asset-view.php:561
 msgid "No pending requests for this asset."
 msgstr "Nessuna richiesta in sospeso per questa risorsa."
 
@@ -1817,8 +2017,24 @@ msgstr "Nessun risultato per \"%s\"."
 msgid "No rows were processed for this run."
 msgstr "Nessuna riga è stata elaborata in questa esecuzione."
 
-#: templates/shortcodes/asset-view.php:272
-#: templates/shortcodes/asset-view.php:745
+#: admin/almgr-settings-page.php:689
+msgid ""
+"Not needed: your classic theme handles the asset archive via its built-in "
+"template."
+msgstr ""
+"Non necessario: il tuo tema classico gestisce l'archivio delle risorse "
+"tramite il suo template integrato."
+
+#: admin/almgr-settings-page.php:723
+msgid ""
+"Not needed: your classic theme handles the asset detail view via its built-"
+"in template."
+msgstr ""
+"Non necessario: il tuo tema classico gestisce la vista di dettaglio della "
+"risorsa tramite il suo template integrato."
+
+#: templates/shortcodes/asset-view.php:279
+#: templates/shortcodes/asset-view.php:805
 msgid "Note:"
 msgstr "Nota:"
 
@@ -1827,30 +2043,26 @@ msgstr "Nota:"
 msgid "Notes"
 msgstr "Note"
 
-#: templates/shortcodes/asset-view.php:616
-#: templates/shortcodes/asset-view.php:675
+#: templates/shortcodes/asset-view.php:686
+#: templates/shortcodes/asset-view.php:745
 msgid "Notes (optional):"
 msgstr "Note (facoltative):"
 
 #. %d: maximum number of characters allowed
-#: includes/class-almgr-loan-manager.php:1779
-#: includes/class-almgr-loan-manager.php:2075
+#: includes/class-almgr-loan-manager.php:2166
+#: includes/class-almgr-loan-manager.php:2527
 msgid "Notes must not exceed %d characters."
 msgstr "Le note non devono superare i %d caratteri."
 
-#: admin/almgr-settings-page.php:165
-msgid "Notification Toggles"
-msgstr "Interruttori notifiche"
-
-#: admin/almgr-settings-page.php:28
+#: admin/almgr-settings-page.php:29 admin/almgr-settings-page.php:168
 msgid "Notifications"
 msgstr "Notifiche"
 
-#: admin/almgr-settings-page.php:208
+#: admin/almgr-settings-page.php:211
 msgid "Notify all operators for loan requests"
 msgstr "Notifica tutti gli operatori per le richieste di prestito"
 
-#: admin/almgr-settings-page.php:198
+#: admin/almgr-settings-page.php:201
 #, fuzzy
 #| msgid "Notify requester and operator when a loan request is submitted"
 msgid ""
@@ -1859,13 +2071,14 @@ msgstr ""
 "Notifica il richiedente e l'operatore quando viene inviata una richiesta di "
 "prestito"
 
-#: admin/almgr-settings-page.php:243
+#: admin/almgr-settings-page.php:246
 msgid "Notify requester when a loan request is approved or rejected"
 msgstr ""
-"Notifica il richiedente quando una richiesta di prestito viene approvata o "
-"rifiutata"
+"Notifica al richiedente quando una richiesta di prestito viene approvata o "
+"rifiutataNotifica il richiedente quando una richiesta di prestito viene "
+"approvata o rifiutata"
 
-#: admin/almgr-settings-page.php:712
+#: admin/almgr-settings-page.php:836
 msgid ""
 "Number of assets displayed per page in the frontend list. Minimum 1, maximum "
 "100."
@@ -1873,7 +2086,7 @@ msgstr ""
 "Numero di risorse visualizzate per pagina nella lista frontend. Minimo 1, "
 "massimo 100."
 
-#: admin/almgr-settings-page.php:799
+#: admin/almgr-settings-page.php:939
 msgid ""
 "Number of characters of the asset description shown in each suggestion. Set "
 "to 0 to hide the description."
@@ -1894,8 +2107,8 @@ msgstr "OK"
 msgid "On loan"
 msgstr "In prestito"
 
-#: includes/class-almgr-tools-manager.php:681
-#: includes/class-almgr-tools-manager.php:1340
+#: includes/class-almgr-tools-manager.php:691
+#: includes/class-almgr-tools-manager.php:1350
 msgid "Only .csv files are allowed."
 msgstr "Sono consentiti solo file .csv."
 
@@ -1923,7 +2136,7 @@ msgstr ""
 "Vengono esportati solo utenti con ruoli ALM. Se un utente ha entrambi i "
 "ruoli, viene esportato come operator."
 
-#: admin/almgr-settings-page.php:222
+#: admin/almgr-settings-page.php:225
 msgid "Only when the asset has no owner"
 msgstr "Solo quando la risorsa non ha proprietario"
 
@@ -1936,17 +2149,18 @@ msgstr ""
 "prestito per associazioni, scuole, biblioteche, laboratori e qualsiasi "
 "organizzazione."
 
-#: templates/shortcodes/asset-view.php:154
-#: templates/shortcodes/asset-view.php:306
-#: templates/shortcodes/asset-view.php:395
-#: templates/shortcodes/asset-view.php:511
-#: templates/shortcodes/asset-view.php:577
-#: templates/shortcodes/asset-view.php:709
+#: templates/shortcodes/asset-view.php:161
+#: templates/shortcodes/asset-view.php:313
+#: templates/shortcodes/asset-view.php:381
+#: templates/shortcodes/asset-view.php:465
+#: templates/shortcodes/asset-view.php:581
+#: templates/shortcodes/asset-view.php:647
+#: templates/shortcodes/asset-view.php:779
 msgid "Open/Close"
 msgstr "Apri/chiudi"
 
-#: admin/almgr-settings-page.php:494
-#: includes/class-almgr-autocomplete-manager.php:282
+#: admin/almgr-settings-page.php:563
+#: includes/class-almgr-autocomplete-manager.php:342
 #: includes/class-almgr-role-manager.php:83
 msgid "Operator"
 msgstr "Operatore"
@@ -1959,13 +2173,9 @@ msgstr "operator"
 msgid "Optical Tube"
 msgstr "Tubo ottico"
 
-#: admin/almgr-settings-page.php:159
-msgid ""
-"Optional additional recipient for every loan request submission (with or "
-"without current owner). Leave empty to disable."
-msgstr ""
-"Destinatario aggiuntivo opzionale per ogni invio di richiesta di prestito "
-"(con o senza proprietario corrente). Lascia vuoto per disabilitare."
+#: admin/almgr-settings-page.php:533
+msgid "Options"
+msgstr "Opzioni"
 
 #: admin/almgr-tools-page.php:44
 msgid "Overview"
@@ -1976,27 +2186,36 @@ msgstr "Panoramica"
 msgid "Owner"
 msgstr "Proprietario attuale"
 
-#: admin/almgr-settings-page.php:637
+#: admin/almgr-settings-page.php:721
 msgid ""
-"Page containing the asset detail view ([almgr_asset_view]). If you are not "
-"using shortcodes, select \"— Not set —\"."
+"Page containing the asset detail view ([almgr_asset_view]). Required with "
+"block themes."
 msgstr ""
-"Pagina contenente la vista dei dettagli dell'asset ([almgr_asset_view]). Se "
-"non si utilizzano shortcode, selezionare \"— Non impostata —\"."
+"Pagina contenente la vista di dettaglio della risorsa ([almgr_asset_view]). "
+"Obbligatoria con i temi a blocchi."
 
-#: admin/almgr-settings-page.php:612
+#: admin/almgr-settings-page.php:687
 msgid ""
-"Page containing the asset list ([almgr_asset_list]). If you are not using "
-"shortcodes, select \"— Not set —\"."
+"Page containing the asset list ([almgr_asset_list]). Required with block "
+"themes."
 msgstr ""
-"Pagina contenente l'elenco delle risorse ([almgr_asset_list]). Se non si "
-"utilizzano shortcode, selezionare \"— Non impostata —\"."
+"Pagina contenente l'elenco delle risorse ([almgr_asset_list]). Obbligatoria "
+"con i temi a blocchi."
 
-#: admin/almgr-settings-page.php:586
-msgid "Page Links"
-msgstr "Link alle pagine"
+#: admin/almgr-settings-page.php:753
+msgid ""
+"Page containing the full asset history view ([almgr_asset_history]). Leave "
+"empty to keep the feature disabled. On classic themes, the plugin "
+"automatically applies a full-width layout for this page — no manual template "
+"selection needed."
+msgstr ""
+"Pagina contenente la vista della cronologia completa delle risorse "
+"([almgr_asset_history]). Lascia vuoto per mantenere la funzionalità "
+"disabilitata. Con i temi classici, il plugin applica automaticamente un "
+"layout a larghezza intera per questa pagina: non è necessaria alcuna "
+"selezione manuale del template."
 
-#: admin/almgr-settings-page.php:662
+#: admin/almgr-settings-page.php:782
 msgid ""
 "Page members are redirected to after login. Leave empty to use the default "
 "asset archive URL (/asset/)."
@@ -2004,7 +2223,7 @@ msgstr ""
 "Pagina a cui i soci vengono reindirizzati dopo il login. Lasciare vuoto per "
 "usare l'URL dell'archivio risorse predefinito (/asset/)."
 
-#: admin/almgr-settings-page.php:687
+#: admin/almgr-settings-page.php:811
 msgid ""
 "Page members are redirected to after logout. Leave empty to use the site "
 "home page."
@@ -2012,7 +2231,7 @@ msgstr ""
 "Pagina a cui i soci vengono reindirizzati dopo il logout. Lasciare vuoto per "
 "usare la home page del sito."
 
-#: admin/almgr-settings-page.php:1051
+#: admin/almgr-settings-page.php:1191
 msgid ""
 "Paginated asset list. Supports ?state, ?type, ?structure, ?search, ?owner, ?"
 "page, ?per_page."
@@ -2020,7 +2239,7 @@ msgstr ""
 "Elenco risorse paginato. Supporta ?state, ?type, ?structure, ?search, ?owner,"
 " ?page, ?per_page."
 
-#: admin/almgr-settings-page.php:1061
+#: admin/almgr-settings-page.php:1201
 msgid ""
 "Paginated list of ALM members and operators. Supports ?search, ?role, ?page, "
 "?per_page."
@@ -2028,23 +2247,23 @@ msgstr ""
 "Elenco paginato di membri e operatori ALM. Supporta ?search, ?role, ?page, ?"
 "per_page."
 
-#: plugin-config.php:144
+#: plugin-config.php:161
 msgid "Pending"
 msgstr "In attesa"
 
-#: templates/shortcodes/asset-view.php:403
+#: templates/shortcodes/asset-view.php:473
 msgid "Pending loan requests for this asset"
 msgstr "Richieste di prestito in sospeso per questo asset"
 
-#: assets/js/frontend-assets.js:247
+#: assets/js/frontend-assets.js:249
 msgid "Please enter a message."
 msgstr "Inserisci un messaggio."
 
-#: assets/js/frontend-assets.js:1015
+#: assets/js/frontend-assets.js:1034
 msgid "Please enter a rejection reason."
 msgstr "Inserisci un motivo di rifiuto."
 
-#: assets/js/frontend-assets.js:365
+#: assets/js/frontend-assets.js:367
 msgid "Please enter the assignment reason."
 msgstr "Inserisci il motivo dell'assegnazione."
 
@@ -2056,7 +2275,7 @@ msgstr ""
 "Correggi i seguenti errori:\n"
 "\n"
 
-#: assets/js/frontend-assets.js:910
+#: assets/js/frontend-assets.js:929
 msgid "Please provide a reason for rejecting this loan request..."
 msgstr "Fornisci un motivo per rifiutare questa richiesta di prestito..."
 
@@ -2064,23 +2283,36 @@ msgstr "Fornisci un motivo per rifiutare questa richiesta di prestito..."
 msgid "Please select a asset type."
 msgstr "Seleziona un tipo di risorsa."
 
-#: assets/js/frontend-assets.js:359
+#: assets/js/frontend-assets.js:361
 msgid "Please select a user from the list."
 msgstr "Seleziona un utente dalla lista."
 
-#: assets/js/frontend-assets.js:1312
+#: admin/almgr-settings-page.php:655
+msgid "Plugin Pages"
+msgstr "Pagine del plugin"
+
+#: assets/js/frontend-assets.js:1333
 msgid "Point the camera at the QR code"
 msgstr "Punta la fotocamera sul QR code"
 
+#: admin/almgr-settings-page.php:868
+msgid ""
+"Pre-select \"Kit\" in the Structure filter when the asset list loads without "
+"an explicit filter"
+msgstr ""
+"Preseleziona \"Kit\" nel filtro Struttura quando l'elenco delle risorse "
+"viene caricato senza un filtro esplicito"
+
+#: templates/shortcodes/asset-history.php:144
 #: templates/shortcodes/asset-list.php:320
 msgid "Previous page"
 msgstr "Pagina precedente"
 
-#: templates/shortcodes/asset-view.php:250
+#: templates/shortcodes/asset-view.php:257
 msgid "Print QR code"
 msgstr "Stampa QR code"
 
-#: admin/almgr-settings-page.php:902
+#: admin/almgr-settings-page.php:1042
 msgid "Privacy"
 msgstr "Privacy"
 
@@ -2088,11 +2320,11 @@ msgstr "Privacy"
 msgid "Processed"
 msgstr "Elaborati"
 
-#: assets/js/frontend-assets.js:749 assets/js/frontend-assets.js:1034
+#: assets/js/frontend-assets.js:765 assets/js/frontend-assets.js:1053
 msgid "Processing..."
 msgstr "Elaborazione in corso..."
 
-#: admin/almgr-settings-page.php:809
+#: admin/almgr-settings-page.php:949
 msgid "Public asset search endpoint"
 msgstr "Endpoint di ricerca risorse pubblico"
 
@@ -2101,19 +2333,19 @@ msgstr "Endpoint di ricerca risorse pubblico"
 msgid "Purchase date"
 msgstr "Data acquisto"
 
-#: admin/almgr-settings-page.php:827
+#: admin/almgr-settings-page.php:967
 msgid "QR Code"
 msgstr "QR Code"
 
-#: templates/shortcodes/asset-view.php:238
+#: templates/shortcodes/asset-view.php:245
 msgid "QR code"
 msgstr "QR code"
 
-#: templates/shortcodes/asset-view.php:246
+#: templates/shortcodes/asset-view.php:253
 msgid "QR code for this asset"
 msgstr "Codice QR per questa risorsa"
 
-#: assets/js/frontend-assets.js:1302
+#: assets/js/frontend-assets.js:1323
 msgid "QR code scanner"
 msgstr "Lettore QR code"
 
@@ -2121,35 +2353,35 @@ msgstr "Lettore QR code"
 msgid "Quick start"
 msgstr "Avvio rapido"
 
-#: templates/shortcodes/asset-view.php:151
-#: templates/shortcodes/asset-view.php:444
-#: templates/shortcodes/asset-view.php:812
+#: templates/shortcodes/asset-view.php:158
+#: templates/shortcodes/asset-view.php:514
+#: templates/shortcodes/partials/asset-history-table.php:100
 msgid "Read details"
 msgstr "Leggi i dettagli"
 
-#: assets/js/frontend-assets.js:371
+#: assets/js/frontend-assets.js:373
 #| msgid "Reason must not exceed 500 characters."
 msgid "Reason must not exceed %d characters."
 msgstr "Il motivo non deve superare i %d caratteri."
 
-#: templates/shortcodes/asset-view.php:541
+#: templates/shortcodes/asset-view.php:611
 msgid "Reason:"
 msgstr "Motivo:"
 
-#: templates/shortcodes/asset-view.php:751
+#: templates/shortcodes/asset-view.php:791
 msgid "Recent loan history entries for this asset"
 msgstr "Voci recenti della cronologia dei prestiti per questa risorsa"
 
-#: templates/shortcodes/asset-view.php:755
-#: templates/shortcodes/asset-view.php:790
+#: templates/shortcodes/partials/asset-history-table.php:49
+#: templates/shortcodes/partials/asset-history-table.php:78
 msgid "Recipient"
 msgstr "Destinatario"
 
-#: admin/almgr-settings-page.php:936
+#: admin/almgr-settings-page.php:1076
 msgid "Record each notification email dispatch attempt in the log"
 msgstr "Registra nel log ogni tentativo di invio email di notifica"
 
-#: admin/almgr-settings-page.php:918
+#: admin/almgr-settings-page.php:1058
 msgid "Redact user names and email addresses from log entries"
 msgstr "Oscura nomi utente e indirizzi email nelle voci del log"
 
@@ -2157,25 +2389,25 @@ msgstr "Oscura nomi utente e indirizzi email nelle voci del log"
 msgid "Refractor"
 msgstr "Rifrattore"
 
-#: templates/shortcodes/asset-view.php:479
+#: templates/shortcodes/asset-view.php:549
 msgid "Reject"
 msgstr "Rifiuta"
 
-#: assets/js/frontend-assets.js:879
+#: assets/js/frontend-assets.js:898
 msgid "Reject Loan Request"
 msgstr "Rifiuta richiesta di prestito"
 
-#: assets/js/frontend-assets.js:952
+#: assets/js/frontend-assets.js:971
 msgid "Reject Request"
 msgstr "Rifiuta richiesta"
 
 #. %s: loan requester display name.
-#: templates/shortcodes/asset-view.php:430
+#: templates/shortcodes/asset-view.php:500
 #, php-format
 msgid "Reject request from %s"
 msgstr "Rifiuta la richiesta di %s"
 
-#: plugin-config.php:146
+#: plugin-config.php:163
 msgid "Rejected"
 msgstr "Rifiutata"
 
@@ -2183,7 +2415,7 @@ msgstr "Rifiutata"
 msgid "Rejection message is required."
 msgstr "Il messaggio di rifiuto è obbligatorio."
 
-#: admin/almgr-settings-page.php:417
+#: admin/almgr-settings-page.php:464
 msgid "Rejection message max length"
 msgstr "Lunghezza massima messaggio di rifiuto"
 
@@ -2192,18 +2424,18 @@ msgstr "Lunghezza massima messaggio di rifiuto"
 msgid "Rejection message must not exceed %d characters."
 msgstr "Il messaggio di rifiuto non deve superare i %d caratteri."
 
-#: assets/js/frontend-assets.js:902
+#: assets/js/frontend-assets.js:921
 #| msgid "Rejection reason (required, max 255 characters):"
 msgid "Rejection reason (required, max %d characters):"
 msgstr "Motivo del rifiuto (obbligatorio, max %d caratteri):"
 
-#: assets/js/frontend-assets.js:1021
+#: assets/js/frontend-assets.js:1040
 #, fuzzy
 #| msgid "Rejection reason must not exceed 255 characters."
 msgid "Rejection reason must not exceed %d characters."
 msgstr "Il motivo del rifiuto non deve superare i 255 caratteri."
 
-#: admin/almgr-settings-page.php:201
+#: admin/almgr-settings-page.php:204
 msgid ""
 "Relevant recipients are: current owner (if any), System email (if configured)"
 ", and operators based on the rule below."
@@ -2215,46 +2447,49 @@ msgstr ""
 msgid "Reload Default Taxonomies Terms"
 msgstr "Ricarica i termini delle tassonomie predefinite"
 
-#: admin/almgr-settings-page.php:47
+#: admin/almgr-settings-page.php:48
 msgid "Request approved"
 msgstr "Richiesta approvata"
 
-#: includes/class-almgr-loan-manager.php:1174
+#: includes/class-almgr-loan-manager.php:1406
 msgid "Request automatically canceled: asset approved for another user."
 msgstr ""
-"Richiesta annullata automaticamente: risorsa approvata per un altro utente."
+"Richiesta annullata automaticamente: la risorsa è stata approvata per un "
+"altro utente.Richiesta annullata automaticamente: risorsa approvata per un "
+"altro utente."
 
-#: admin/almgr-settings-page.php:49
+#: admin/almgr-settings-page.php:50
 msgid "Request canceled"
 msgstr "Richiesta annullata"
 
-#: includes/class-almgr-loan-manager.php:1662
+#: includes/class-almgr-loan-manager.php:1910
 msgid "Request canceled: asset directly assigned by operator."
 msgstr "Richiesta annullata: risorsa assegnata direttamente dall'operatore."
 
 #. %s: kit asset title
-#: includes/class-almgr-loan-manager.php:1081
+#: includes/class-almgr-loan-manager.php:1262
 #, php-format
 msgid "Request canceled: component assigned as part of kit \"%s\"."
 msgstr "Richiesta annullata: componente assegnato come parte del kit \"%s\"."
 
-#: templates/shortcodes/asset-view.php:757
-#: templates/shortcodes/asset-view.php:796
+#: templates/shortcodes/partials/asset-history-table.php:51
+#: templates/shortcodes/partials/asset-history-table.php:84
 msgid "Request Date"
 msgstr "Data richiesta"
 
-#: assets/js/frontend-assets.js:298 assets/js/frontend-assets.js:307
-#: assets/js/frontend-assets.js:415 assets/js/frontend-assets.js:503
-#: assets/js/frontend-assets.js:584 assets/js/frontend-assets.js:1073
+#: assets/js/frontend-assets.js:300 assets/js/frontend-assets.js:309
+#: assets/js/frontend-assets.js:421 assets/js/frontend-assets.js:514
+#: assets/js/frontend-assets.js:600 assets/js/frontend-assets.js:1092
 msgid "Request failed. Please try again."
 msgstr "Richiesta non riuscita. Riprova."
 
 #: includes/class-almgr-loan-manager.php:444
-#: includes/class-almgr-loan-manager.php:1147
+#: includes/class-almgr-loan-manager.php:1379
 msgid "Request is not pending."
 msgstr "La richiesta non è in sospeso."
 
-#: templates/shortcodes/asset-view.php:303
+#: templates/shortcodes/asset-view.php:310
+#: templates/shortcodes/asset-view.php:396
 msgid "Request loan"
 msgstr "Richiedi prestito"
 
@@ -2262,25 +2497,25 @@ msgstr "Richiedi prestito"
 msgid "Request message is required."
 msgstr "Il messaggio della richiesta è obbligatorio."
 
-#: admin/almgr-settings-page.php:395
+#: admin/almgr-settings-page.php:442
 msgid "Request message max length"
 msgstr "Lunghezza massima messaggio di richiesta"
 
 #. %d: maximum number of characters allowed in request message
-#: includes/class-almgr-loan-manager.php:126 assets/js/frontend-assets.js:254
+#: includes/class-almgr-loan-manager.php:126 assets/js/frontend-assets.js:256
 msgid "Request message must not exceed %d characters."
 msgstr "Il messaggio della richiesta non deve superare i %d caratteri."
 
-#: admin/almgr-settings-page.php:48
+#: admin/almgr-settings-page.php:49
 msgid "Request rejected"
 msgstr "Richiesta rifiutata"
 
-#: templates/shortcodes/asset-view.php:407
-#: templates/shortcodes/asset-view.php:433
+#: templates/shortcodes/asset-view.php:477
+#: templates/shortcodes/asset-view.php:503
 msgid "Requester"
 msgstr "Richiedente"
 
-#: admin/almgr-settings-page.php:1045
+#: admin/almgr-settings-page.php:1185
 msgid "Required capability"
 msgstr "Capacità richiesta"
 
@@ -2295,7 +2530,7 @@ msgid "Requires WordPress %s"
 msgstr "Richiede WordPress %s"
 
 #. %s: link to WP Application Passwords documentation
-#: admin/almgr-settings-page.php:1032
+#: admin/almgr-settings-page.php:1172
 #, php-format
 msgid "Requires WordPress 5.6 or later. %s"
 msgstr "Richiede WordPress 5.6 o versioni successive. %s"
@@ -2304,19 +2539,19 @@ msgstr "Richiede WordPress 5.6 o versioni successive. %s"
 msgid "Reset Filters"
 msgstr "Rimuovi Filtri"
 
-#: admin/almgr-settings-page.php:35 admin/almgr-settings-page.php:982
+#: admin/almgr-settings-page.php:36 admin/almgr-settings-page.php:1122
 msgid "REST API"
 msgstr "REST API"
 
-#: assets/js/frontend-assets.js:575
+#: assets/js/frontend-assets.js:591
 msgid "Restore failed. Please try again."
 msgstr "Ripristino non riuscito. Riprova."
 
-#: plugin-config.php:151
+#: plugin-config.php:168
 msgid "Restored to available"
 msgstr "Ripristinata a disponibile"
 
-#: assets/js/frontend-assets.js:555
+#: assets/js/frontend-assets.js:567
 msgid "Restoring..."
 msgstr "Ripristino in corso..."
 
@@ -2324,6 +2559,10 @@ msgstr "Ripristino in corso..."
 #: includes/class-almgr-installer.php:285
 msgid "Retired"
 msgstr "Ritirato"
+
+#: templates/shortcodes/asset-history.php:119
+msgid "Rows per page"
+msgstr "Righe per pagina"
 
 #: admin/almgr-tools-page.php:418
 msgid "Run Assets Import"
@@ -2351,18 +2590,20 @@ msgstr "Esegui import utenti"
 msgid "Run utility actions for taxonomy and plugin data alignment."
 msgstr "Esegui azioni di utilità per allineare tassonomie e dati del plugin."
 
-#: admin/almgr-settings-page.php:263 admin/almgr-settings-page.php:325
-#: admin/almgr-settings-page.php:460 admin/almgr-settings-page.php:516
-#: admin/almgr-settings-page.php:582 admin/almgr-settings-page.php:734
-#: admin/almgr-settings-page.php:847 admin/almgr-settings-page.php:942
-#: admin/almgr-settings-page.php:978 admin/almgr-settings-page.php:1086
+#: admin/almgr-settings-page.php:310 admin/almgr-settings-page.php:372
+#: admin/almgr-settings-page.php:529 admin/almgr-settings-page.php:585
+#: admin/almgr-settings-page.php:651 admin/almgr-settings-page.php:874
+#: admin/almgr-settings-page.php:987 admin/almgr-settings-page.php:1082
+#: admin/almgr-settings-page.php:1118 admin/almgr-settings-page.php:1226
 msgid "Save Settings"
 msgstr "Salva impostazioni"
 
+#: templates/shortcodes/asset-history.php:87
 #: templates/shortcodes/asset-list.php:100
 msgid "Scan QR"
 msgstr "Scansiona QR"
 
+#: templates/shortcodes/asset-history.php:85
 #: templates/shortcodes/asset-list.php:98
 msgid "Scan QR code to find an asset"
 msgstr "Scansiona QR code per trovare una risorsa"
@@ -2375,9 +2616,14 @@ msgstr ""
 "Ambito: solo risorse pubblicate. Per i kit, Kit_Component_Titles usa | come "
 "separatore."
 
+#: templates/shortcodes/asset-history.php:93
 #: templates/shortcodes/asset-list.php:223
 msgid "Search"
 msgstr "Cerca"
+
+#: templates/shortcodes/asset-history.php:60
+msgid "Search and select an asset..."
+msgstr "Cerca e seleziona una risorsa..."
 
 #: includes/class-almgr-asset-manager.php:100
 msgid "Search Assets"
@@ -2391,15 +2637,19 @@ msgstr "Cerca le risorse"
 msgid "Search assets..."
 msgstr "Cerca le risorse..."
 
-#: admin/almgr-settings-page.php:738
+#: admin/almgr-settings-page.php:878
 msgid "Search Behaviour"
 msgstr "Comportamento di ricerca"
 
-#: templates/shortcodes/asset-view.php:528
+#: templates/shortcodes/asset-history.php:46
+msgid "Search for an asset to browse its full loan history."
+msgstr "Cerca una risorsa per consultarne la cronologia completa dei prestiti."
+
+#: templates/shortcodes/asset-view.php:598
 msgid "Search member or operator..."
 msgstr "Cerca socio o operatore..."
 
-#: admin/almgr-settings-page.php:27
+#: admin/almgr-settings-page.php:28
 msgid "Search Settings"
 msgstr "Ricerca"
 
@@ -2411,54 +2661,75 @@ msgstr "Suggerimenti di ricerca"
 msgid "Search user..."
 msgstr "Cerca l'utente..."
 
-#: assets/js/frontend-assets.js:275 assets/js/frontend-assets.js:377
-#: assets/js/frontend-assets.js:460 assets/js/frontend-assets.js:542
-#: assets/js/frontend-assets.js:770 assets/js/frontend-assets.js:1027
+#: assets/js/frontend-assets.js:278 assets/js/frontend-assets.js:379
+#: assets/js/frontend-assets.js:467 assets/js/frontend-assets.js:554
+#: assets/js/frontend-assets.js:786 assets/js/frontend-assets.js:1046
 msgid "Security token not found. Please reload the page."
 msgstr "Token di sicurezza non trovato. Ricarica la pagina."
 
-#: includes/class-almgr-tools-manager.php:652
-#: includes/class-almgr-tools-manager.php:1311
+#: includes/class-almgr-tools-manager.php:662
+#: includes/class-almgr-tools-manager.php:1321
 msgid "Select a CSV file to import."
 msgstr "Seleziona un file CSV da importare."
 
-#: admin/almgr-settings-page.php:257
-msgid ""
-"Send confirmation email when a loan is confirmed (if/when the feature is "
-"introduced)"
+#: admin/almgr-settings-page.php:579
+msgid "Select which types of users an operator can assign an asset to."
 msgstr ""
-"Invia email di conferma quando un prestito viene confermato (se/quando la "
-"funzionalità verrà introdotta)"
+"Seleziona quali tipi di utenti un operatore può assegnare a una risorsa."
 
-#: admin/almgr-settings-page.php:181
+#: admin/almgr-settings-page.php:260
+msgid ""
+"Send a notification email to the assignee (and to the previous owner, if any)"
+" when an operator directly assigns an asset"
+msgstr ""
+"Invia un'email di notifica al destinatario (e al precedente proprietario, se "
+"presente) quando un operatore assegna direttamente una risorsa"
+
+#: admin/almgr-settings-page.php:184
 msgid "Send email notifications"
 msgstr "Invia notifiche email"
 
-#: templates/shortcodes/asset-view.php:340
+#: templates/shortcodes/asset-view.php:419
+msgid "Send message"
+msgstr "Invia messaggio"
+
+#: templates/shortcodes/asset-view.php:347
 msgid "Send request"
 msgstr "Invia richiesta"
 
-#: admin/almgr-settings-page.php:1023
+#: admin/almgr-settings-page.php:1163
 msgid "Send requests with the Authorization header:"
 msgstr "Invia le richieste con l'header Authorization:"
 
-#: admin/almgr-settings-page.php:98
+#: admin/almgr-settings-page.php:101
 msgid "Sender Configuration"
 msgstr "Configurazione mittente"
 
-#: admin/almgr-settings-page.php:138
+#: admin/almgr-settings-page.php:141
 msgid "Sender email address. Leave empty to use the site admin email."
 msgstr ""
 "Indirizzo email del mittente. Lascia vuoto per usare l'email "
-"dell'amministratore del sito."
+"dell'amministratore del sito.Indirizzo email del mittente. Lascia vuoto per "
+"usare l'email dell'amministratore del sito."
 
-#: admin/almgr-settings-page.php:117
+#: admin/almgr-settings-page.php:120
 msgid "Sender name shown in outgoing emails. Leave empty to use the site name."
 msgstr ""
-"Nome del mittente mostrato nelle email in uscita. Lascia vuoto per usare il "
-"nome del sito."
+"Nome mittente mostrato nelle email in uscita. Lascia vuoto per usare il nome "
+"del sito.Nome del mittente mostrato nelle email in uscita. Lascia vuoto per "
+"usare il nome del sito."
 
-#: assets/js/frontend-assets.js:261
+#. %s: name of the loan request section.
+#: templates/shortcodes/asset-view.php:395
+#, php-format
+msgid ""
+"Sending a message does not initiate a loan request. To request a loan, use "
+"the \"%s\" section."
+msgstr ""
+"Inviare un messaggio non avvia una richiesta di prestito. Per richiedere un "
+"prestito, usa la sezione \"%s\"."
+
+#: assets/js/frontend-assets.js:263
 msgid "Sending..."
 msgstr "Invio in corso..."
 
@@ -2467,39 +2738,48 @@ msgstr "Invio in corso..."
 msgid "Serial number"
 msgstr "Numero seriale"
 
-#: templates/shortcodes/asset-view.php:631
+#: templates/shortcodes/asset-view.php:701
 msgid "Set to available"
 msgstr "Rendi disponibile"
 
-#: plugin-config.php:149 templates/shortcodes/asset-view.php:635
+#: plugin-config.php:166 templates/shortcodes/asset-view.php:705
 msgid "Set to maintenance"
 msgstr "Imposta in manutenzione"
 
-#: plugin-config.php:150 templates/shortcodes/asset-view.php:638
+#: plugin-config.php:167 templates/shortcodes/asset-view.php:708
 msgid "Set to retired"
 msgstr "Imposta come ritirata"
 
-#: admin/plugin-main-page.php:73 includes/class-almgr-plugin-manager.php:310
+#: admin/plugin-main-page.php:73 includes/class-almgr-plugin-manager.php:312
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: admin/plugin-main-page.php:104
+#: admin/plugin-main-page.php:106
 msgid "Settings &rarr; Frontend"
 msgstr "Impostazioni &rarr; Frontend"
 
-#: admin/almgr-settings-page.php:76
+#: admin/almgr-settings-page.php:268
+msgid ""
+"Settings for the \"Contact current owner\" form on the asset detail page. "
+"Messages are delivered by email; the plugin stores no record of them."
+msgstr ""
+"Impostazioni per il modulo \"Contatta il possessore attuale\" nella pagina "
+"di dettaglio della risorsa. I messaggi vengono consegnati tramite email; il "
+"plugin non ne conserva traccia."
+
+#: admin/almgr-settings-page.php:79
 msgid "Settings saved."
 msgstr "Impostazioni salvate."
 
-#: admin/almgr-settings-page.php:80
+#: admin/almgr-settings-page.php:83
 msgid "Settings sections"
 msgstr "Sezioni delle impostazioni"
 
-#: admin/plugin-main-page.php:114
+#: admin/plugin-main-page.php:116
 msgid "Shortcode"
 msgstr "Codice breve"
 
-#: admin/plugin-main-page.php:110
+#: admin/plugin-main-page.php:112
 msgid "Shortcode reference"
 msgstr "Riferimento shortcode"
 
@@ -2507,7 +2787,7 @@ msgstr "Riferimento shortcode"
 msgid "Show only my assets"
 msgstr "Mostra solo le mie risorse"
 
-#: admin/almgr-settings-page.php:841
+#: admin/almgr-settings-page.php:981
 msgid ""
 "Show the \"Scan QR\" button on the asset list page, allowing users to find "
 "an asset by scanning its QR code with the device camera."
@@ -2516,22 +2796,24 @@ msgstr ""
 "consentendo agli utenti di trovare una risorsa scansionando il suo codice QR "
 "con la fotocamera del dispositivo."
 
-#: admin/almgr-settings-page.php:728
+#: admin/almgr-settings-page.php:852
 msgid "Show the search/filter panel expanded when the asset list loads"
 msgstr ""
-"Mostra il pannello di ricerca/filtri espanso al caricamento della lista "
-"risorse"
+"Mostra il pannello di ricerca/filtro espanso al caricamento dell'elenco "
+"delle risorse"
 
-#: templates/shortcodes/asset-view.php:746
+#: templates/shortcodes/asset-view.php:806
 msgid "Showing the last 10 loan history entries for this asset."
 msgstr ""
-"Vengono mostrate le ultime 10 voci dello storico prestiti per questa risorsa."
+"Visualizzazione delle ultime 10 voci dello storico prestiti per questa "
+"risorsa.Vengono mostrate le ultime 10 voci dello storico prestiti per questa "
+"risorsa."
 
 #: admin/plugin-main-page.php:89
 msgid "single asset detail page"
 msgstr "pagina di dettaglio del singolo asset"
 
-#: admin/almgr-settings-page.php:1056
+#: admin/almgr-settings-page.php:1196
 msgid ""
 "Single asset detail with ACF fields. Operators additionally see cost, "
 "purchase date, notes, and loan history."
@@ -2547,58 +2829,67 @@ msgstr "Saltati"
 msgid "skipped"
 msgstr "saltato"
 
-#: includes/class-almgr-tools-manager.php:824
+#: includes/class-almgr-tools-manager.php:834
 msgid "Skipped duplicate email in the same CSV file."
 msgstr "Email duplicata nello stesso file CSV: riga saltata."
 
-#: includes/class-almgr-tools-manager.php:1495
+#: includes/class-almgr-tools-manager.php:1505
 msgid "Skipped duplicate title in the same CSV file."
 msgstr "Titolo duplicato saltato nello stesso file CSV."
 
-#: includes/class-almgr-tools-manager.php:836
+#: includes/class-almgr-tools-manager.php:846
 msgid "Skipped duplicate username in the same CSV file."
 msgstr "Username duplicato nello stesso file CSV: riga saltata."
 
-#: includes/class-almgr-tools-manager.php:1508
+#: includes/class-almgr-tools-manager.php:1518
 msgid "Skipped in create-only mode: asset already exists."
 msgstr "Saltato in modalità sola creazione: la risorsa esiste già."
 
-#: includes/class-almgr-tools-manager.php:988
+#: includes/class-almgr-tools-manager.php:998
 msgid "Skipped in create_only mode: user already exists."
 msgstr "Saltato in modalità create_only: l'utente esiste già."
 
-#: includes/class-almgr-tools-manager.php:902
+#: includes/class-almgr-tools-manager.php:912
 msgid "Skipped in update_only mode: no existing user found for this email."
 msgstr ""
-"Saltato in modalità update_only: nessun utente esistente trovato per questa "
-"email."
+"Ignorato in modalità update_only: nessun utente esistente trovato per questa "
+"email.Saltato in modalità update_only: nessun utente esistente trovato per "
+"questa email."
 
-#: includes/class-almgr-tools-manager.php:926
+#: includes/class-almgr-tools-manager.php:936
 msgid "Skipped in update_only mode: user not found."
 msgstr "Saltato in modalità update_only: utente non trovato."
 
-#: includes/class-almgr-tools-manager.php:1001
+#: includes/class-almgr-tools-manager.php:1011
 msgid "Skipped protected administrator account."
 msgstr "Account amministratore protetto ignorato."
 
+#: assets/js/frontend-assets.js:1530
+msgid "Some kit components were not transferred:"
+msgstr "Alcuni componenti del kit non sono stati trasferiti:"
+
 #: templates/shortcodes/asset-list.php:148
-#: templates/shortcodes/asset-view.php:125
+#: templates/shortcodes/asset-view.php:132
 msgid "State"
 msgstr "Stato"
 
-#: assets/js/frontend-assets.js:494
+#: assets/js/frontend-assets.js:505
 msgid "State change failed. Please try again."
 msgstr "Cambio di stato non riuscito. Riprova."
 
+#: admin/almgr-settings-page.php:508
+msgid "State change notes max length"
+msgstr "Lunghezza massima note cambio stato"
+
 #: admin/almgr-tools-page.php:319 admin/almgr-tools-page.php:528
-#: templates/shortcodes/asset-view.php:758
-#: templates/shortcodes/asset-view.php:799
+#: templates/shortcodes/partials/asset-history-table.php:52
+#: templates/shortcodes/partials/asset-history-table.php:87
 msgid "Status"
 msgstr "Stato"
 
 #: templates/shortcodes/asset-list.php:119
 #: templates/shortcodes/asset-list.php:270
-#: templates/shortcodes/asset-view.php:101
+#: templates/shortcodes/asset-view.php:108
 msgid "Structure"
 msgstr "Struttura"
 
@@ -2610,22 +2901,26 @@ msgstr ""
 "Structure = component|kit, State = available|maintenance|retired, Wp_Status "
 "= publish|draft (predefinito: publish)."
 
-#: admin/almgr-settings-page.php:286
+#: admin/almgr-settings-page.php:333
 msgid "Subject"
 msgstr "Oggetto"
 
-#: includes/class-almgr-notification-manager.php:311
-#: templates/shortcodes/asset-view.php:772
+#: admin/almgr-settings-page.php:148
+msgid "Supervision email"
+msgstr "Email di supervisione"
+
+#: includes/class-almgr-notification-manager.php:320
+#: templates/shortcodes/partials/asset-history-table.php:66
 msgid "System"
 msgstr "Sistema"
 
-#: admin/almgr-settings-page.php:556
-msgid "System Actor"
-msgstr "Attore di sistema"
+#: admin/almgr-settings-page.php:625
+msgid "System User"
+msgstr "Utente di sistema"
 
-#: admin/almgr-settings-page.php:145
-msgid "System email"
-msgstr "Email di sistema"
+#: admin/almgr-settings-page.php:630
+msgid "System user for automatic operations"
+msgstr "Utente di sistema per operazioni automatiche"
 
 #: includes/class-almgr-acf-asset-adapter.php:36
 #: includes/class-almgr-asset-manager.php:366
@@ -2642,7 +2937,7 @@ msgstr "Telescopio"
 msgid "The ALM API is disabled."
 msgstr "L'API ALM è disabilitata."
 
-#: admin/almgr-settings-page.php:1082
+#: admin/almgr-settings-page.php:1222
 msgid ""
 "The API uses the native WordPress REST API infrastructure. Authentication is "
 "handled by WordPress core (cookie session, REST nonce, Application Passwords)"
@@ -2652,23 +2947,40 @@ msgstr ""
 "L'autenticazione è gestita dal core di WordPress (cookie di sessione, nonce "
 "REST, password dell'applicazione)."
 
-#: includes/class-almgr-tools-manager.php:676
-#: includes/class-almgr-tools-manager.php:1335
+#: includes/class-almgr-tools-manager.php:686
+#: includes/class-almgr-tools-manager.php:1345
 msgid "The CSV file exceeds the 1MB limit."
 msgstr "Il file CSV supera il limite di 1MB."
 
-#: includes/class-almgr-tools-manager.php:673
-#: includes/class-almgr-tools-manager.php:1332
+#: admin/plugin-main-page.php:92
+msgid ""
+"The full asset history page requires a dedicated WordPress page. Create a "
+"page with the [almgr_asset_history] shortcode and assign it in Settings → "
+"Frontend as \"Asset history page\". The plugin then automatically applies a "
+"full-width layout for that page — no manual template selection needed."
+msgstr ""
+"La pagina della cronologia completa delle risorse richiede una pagina "
+"WordPress dedicata. Crea una pagina con lo shortcode [almgr_asset_history] e "
+"assegnala in Impostazioni → Frontend come \"Pagina cronologia risorsa\". Il "
+"plugin applica quindi automaticamente un layout a larghezza intera per "
+"quella pagina: non è necessaria alcuna selezione manuale del template."
+
+#: templates/shortcodes/asset-view.php:389
+msgid "The message will be delivered by email."
+msgstr "Il messaggio verrà consegnato tramite email."
+
+#: includes/class-almgr-tools-manager.php:683
+#: includes/class-almgr-tools-manager.php:1342
 msgid "The uploaded CSV file is empty."
 msgstr "Il file CSV caricato è vuoto."
 
-#: includes/class-almgr-tools-manager.php:693
-#: includes/class-almgr-tools-manager.php:1352
+#: includes/class-almgr-tools-manager.php:703
+#: includes/class-almgr-tools-manager.php:1362
 msgid "The uploaded file is not a valid CSV."
 msgstr "Il file caricato non è un CSV valido."
 
 #. %s: current asset state label
-#: templates/shortcodes/asset-view.php:650
+#: templates/shortcodes/asset-view.php:720
 #, php-format
 msgid ""
 "This asset is currently <strong>%s</strong>. Restoring it will set it back "
@@ -2683,7 +2995,7 @@ msgid "This asset is not available for loan."
 msgstr "Questo bene non è disponibile per il prestito."
 
 #. %s: comma-separated kit names as links.
-#: templates/shortcodes/asset-view.php:291
+#: templates/shortcodes/asset-view.php:298
 #, php-format
 msgid ""
 "This component is part of the following kits: %s. You may also request an "
@@ -2693,7 +3005,7 @@ msgstr ""
 "richiedere un kit completo."
 
 #. %s: kit name as a link.
-#: templates/shortcodes/asset-view.php:283
+#: templates/shortcodes/asset-view.php:290
 #, php-format
 msgid ""
 "This component is part of the kit %s. You may also request the entire kit "
@@ -2702,7 +3014,7 @@ msgstr ""
 "Questo componente fa parte del kit %s. In alternativa, è possibile "
 "richiedere il kit completo."
 
-#: includes/class-almgr-loan-manager.php:1582
+#: includes/class-almgr-loan-manager.php:1832
 msgid "This user is not eligible to receive asset assignments."
 msgstr "Questo utente non è idoneo a ricevere assegnazioni di risorse."
 
@@ -2710,7 +3022,7 @@ msgstr "Questo utente non è idoneo a ricevere assegnazioni di risorse."
 msgid "Title"
 msgstr "Titolo"
 
-#: includes/class-almgr-tools-manager.php:1460
+#: includes/class-almgr-tools-manager.php:1470
 msgid ""
 "Title, Structure, Type, State, Level, Manufacturer and Model are required "
 "for every row."
@@ -2718,16 +3030,17 @@ msgstr ""
 "Titolo, Struttura, Tipo, Stato, Livello, Produttore e Modello sono "
 "obbligatori per ogni riga."
 
-#: templates/shortcodes/asset-view.php:350
+#: templates/shortcodes/asset-view.php:357
 msgid "To request a loan, you must log in as a member."
 msgstr ""
-"Per richiedere un prestito, è necessario effettuare l'accesso come socio."
+"Per richiedere un prestito, è necessario accedere come membro.Per richiedere "
+"un prestito, è necessario effettuare l'accesso come socio."
 
-#: admin/plugin-main-page.php:95
+#: admin/plugin-main-page.php:96
 msgid "To use the plugin with a block theme:"
 msgstr "Per utilizzare il plugin con un tema a blocchi:"
 
-#: admin/plugin-main-page.php:76 includes/class-almgr-plugin-manager.php:320
+#: admin/plugin-main-page.php:76 includes/class-almgr-plugin-manager.php:322
 msgid "Tools"
 msgstr "Strumenti"
 
@@ -2737,37 +3050,37 @@ msgstr "Treppiede"
 
 #: templates/shortcodes/asset-list.php:132
 #: templates/shortcodes/asset-list.php:275
-#: templates/shortcodes/asset-view.php:109
+#: templates/shortcodes/asset-view.php:116
 msgid "Type"
 msgstr "Tipo"
 
 #. %s: taxonomy slug.
-#: includes/class-almgr-tools-manager.php:1836
+#: includes/class-almgr-tools-manager.php:1846
 #, php-format
 msgid "Unable to assign taxonomy term for %s."
 msgstr "Impossibile assegnare il termine di tassonomia per %s."
 
-#: includes/class-almgr-tools-manager.php:1483
+#: includes/class-almgr-tools-manager.php:1493
 msgid "Unable to derive a valid title key from Title."
 msgstr "Impossibile ricavare una chiave titolo valida dal campo Titolo."
 
 #: includes/class-almgr-tools-manager.php:201
 #: includes/class-almgr-tools-manager.php:305
-#: includes/class-almgr-tools-manager.php:399
+#: includes/class-almgr-tools-manager.php:409
 msgid "Unable to generate CSV export output stream."
 msgstr "Impossibile generare lo stream di output dell'esportazione CSV."
 
-#: includes/class-almgr-tools-manager.php:1904
+#: includes/class-almgr-tools-manager.php:1914
 msgid "Unable to link kit components using ACF."
 msgstr "Impossibile collegare i componenti del kit tramite ACF."
 
-#: includes/class-almgr-tools-manager.php:725
-#: includes/class-almgr-tools-manager.php:1396
+#: includes/class-almgr-tools-manager.php:735
+#: includes/class-almgr-tools-manager.php:1406
 msgid "Unable to read the uploaded CSV file."
 msgstr "Impossibile leggere il file CSV caricato."
 
-#: includes/class-almgr-plugin-manager.php:388
-#: includes/class-almgr-plugin-manager.php:600
+#: includes/class-almgr-plugin-manager.php:390
+#: includes/class-almgr-plugin-manager.php:618
 #: includes/class-almgr-tools-manager.php:77
 #: includes/class-almgr-tools-manager.php:131
 #: includes/class-almgr-tools-manager.php:172
@@ -2776,8 +3089,12 @@ msgstr "Impossibile leggere il file CSV caricato."
 msgid "Unauthorized action."
 msgstr "Azione non autorizzata."
 
-#: templates/shortcodes/asset-view.php:419
-#: templates/shortcodes/asset-view.php:769
+#: includes/class-almgr-contact-manager.php:70
+msgid "Unauthorized."
+msgstr "Non autorizzato."
+
+#: templates/shortcodes/asset-view.php:489
+#: templates/shortcodes/partials/asset-history-table.php:63
 msgid "Unknown"
 msgstr "Sconosciuto"
 
@@ -2796,10 +3113,11 @@ msgstr "upsert"
 #: admin/almgr-tools-page.php:110
 msgid "Use this section to manage data import, export and utility operations."
 msgstr ""
-"Usa questa sezione per gestire importazione, esportazione e operazioni di "
-"utilità sui dati."
+"Usa questa sezione per gestire l'importazione, l'esportazione e le "
+"operazioni di utilità sui dati.Usa questa sezione per gestire importazione, "
+"esportazione e operazioni di utilità sui dati."
 
-#: includes/class-almgr-tools-manager.php:973
+#: includes/class-almgr-tools-manager.php:983
 msgid "User created."
 msgstr "Utente creato."
 
@@ -2812,7 +3130,7 @@ msgstr "Manuale utente"
 msgid "User suggestions"
 msgstr "Suggerimenti utente"
 
-#: includes/class-almgr-tools-manager.php:1075
+#: includes/class-almgr-tools-manager.php:1085
 msgid "User updated."
 msgstr "Utente aggiornato."
 
@@ -2820,15 +3138,15 @@ msgstr "Utente aggiornato."
 msgid "Username"
 msgstr "Username"
 
-#: includes/class-almgr-tools-manager.php:910
+#: includes/class-almgr-tools-manager.php:920
 msgid "Username already exists for another user."
 msgstr "Lo username esiste già per un altro utente."
 
-#: includes/class-almgr-tools-manager.php:878
+#: includes/class-almgr-tools-manager.php:888
 msgid "Username and email point to different existing users."
 msgstr "Username ed email puntano a utenti esistenti diversi."
 
-#: includes/class-almgr-tools-manager.php:888
+#: includes/class-almgr-tools-manager.php:898
 msgid "Username does not match the existing user for this email."
 msgstr "Lo username non corrisponde all'utente esistente per questa email."
 
@@ -2836,7 +3154,7 @@ msgstr "Lo username non corrisponde all'utente esistente per questa email."
 msgid "Username is required and must be unique together with email."
 msgstr "Lo username è obbligatorio e deve essere univoco insieme all'email."
 
-#: includes/class-almgr-tools-manager.php:784
+#: includes/class-almgr-tools-manager.php:794
 msgid ""
 "Username, Email, First_Name, Last_Name and Role are required for every row."
 msgstr ""
@@ -2864,11 +3182,16 @@ msgstr "Versione %s"
 msgid "View Asset"
 msgstr "Vedi risorsa"
 
+#. %d: total number of history entries.
+#: templates/shortcodes/asset-view.php:817
+msgid "View full history (%d entries)"
+msgstr "Vedi cronologia completa (%d voci)"
+
 #: assets/js/admin-assets.js:79
 msgid "View on Frontend"
 msgstr "Visualizza sul frontend"
 
-#: admin/almgr-settings-page.php:888
+#: admin/almgr-settings-page.php:1028
 msgid "Warning — warnings and errors only"
 msgstr "Warning — avvisi ed errori"
 
@@ -2877,7 +3200,7 @@ msgstr "Warning — avvisi ed errori"
 msgid "Weight"
 msgstr "Peso"
 
-#: admin/almgr-settings-page.php:550
+#: admin/almgr-settings-page.php:619
 msgid ""
 "When a kit is assigned, automatically cancel pending requests for its "
 "individual components"
@@ -2885,7 +3208,7 @@ msgstr ""
 "Quando un kit viene assegnato, annulla automaticamente le richieste in "
 "sospeso per i suoi singoli componenti"
 
-#: admin/almgr-settings-page.php:534
+#: admin/almgr-settings-page.php:603
 msgid ""
 "When an asset is assigned, automatically cancel all other pending loan "
 "requests for that asset"
@@ -2893,63 +3216,46 @@ msgstr ""
 "Quando una risorsa viene assegnata, annulla automaticamente tutte le altre "
 "richieste di prestito in sospeso per quella risorsa"
 
-#: admin/almgr-settings-page.php:1001
+#: admin/almgr-settings-page.php:1141
 msgid "When disabled, all /wp-json/almgr/v1/ routes return a 503 response."
-msgstr "When disabled, all /wp-json/almgr/v1/ routes return a 503 response."
-
-#: admin/almgr-settings-page.php:510
-msgid "Which user roles can be selected as the target of a direct assignment."
 msgstr ""
-"Quali ruoli utente possono essere selezionati come destinatario di un "
-"assegnamento diretto."
+"Se disabilitata, tutti i percorsi /wp-json/almgr/v1/ restituiscono una "
+"risposta 503."
 
-#: admin/almgr-settings-page.php:588
-msgid ""
-"With block themes, using shortcodes is required. With classic themes, you "
-"can use either shortcodes or the built-in templates (recommended)."
-msgstr ""
-"Con i temi a blocchi, è necessario utilizzare gli shortcode. Con i temi "
-"classici, è possibile utilizzare sia gli shortcode che i modelli predefiniti "
-"(consigliato)."
-
-#: admin/almgr-settings-page.php:576
-msgid ""
-"WordPress user ID recorded as the actor for automatic system operations (e.g."
-" auto-cancellations). Defaults to 1 (site administrator)."
-msgstr ""
-"ID utente WordPress registrato come attore per le operazioni automatiche di "
-"sistema (es. annullamenti automatici). Predefinito: 1 (amministratore del "
-"sito)."
-
-#: admin/almgr-settings-page.php:32
-msgid "Workflow"
-msgstr "Workflow"
-
-#: includes/class-almgr-tools-manager.php:1796
+#: includes/class-almgr-tools-manager.php:1806
 msgid "Would create asset (dry-run)."
 msgstr "Creerebbe la risorsa (simulazione)."
 
-#: includes/class-almgr-tools-manager.php:938
+#: includes/class-almgr-tools-manager.php:948
 msgid "Would create user (dry-run)."
 msgstr "Creerebbe l'utente (dry-run)."
 
-#: includes/class-almgr-tools-manager.php:1038
+#: includes/class-almgr-tools-manager.php:1048
 msgid "Would update user (dry-run)."
 msgstr "Aggiornerebbe l'utente (dry-run)."
 
-#: admin/almgr-settings-page.php:1016
+#: admin/almgr-settings-page.php:1156
 msgid "WP Admin → Your Profile"
 msgstr "WP Admin → Il tuo profilo"
 
-#: templates/shortcodes/asset-view.php:331
+#: templates/shortcodes/asset-view.php:338
 msgid "Write a brief message explaining why you need this asset..."
 msgstr ""
 "Scrivi un breve messaggio per spiegare perché hai bisogno di questa risorsa.."
-"."
+".Scrivi un breve messaggio per spiegare perché hai bisogno di questa risorsa."
+".."
 
-#: admin/almgr-settings-page.php:867
-msgid "Write ALM events to the debug log (requires WP_DEBUG to be enabled)"
-msgstr "Scrivi gli eventi ALM nel log di debug (richiede WP_DEBUG abilitato)"
+#: admin/almgr-settings-page.php:1007
+msgid ""
+"Write plugin events to the debug log (requires WP_DEBUG to be enabled in wp-"
+"config.php)"
+msgstr ""
+"Registra gli eventi del plugin nel log di debug (richiede WP_DEBUG abilitato "
+"in wp-config.php)"
+
+#: templates/shortcodes/asset-view.php:410
+msgid "Write your message..."
+msgstr "Scrivi il tuo messaggio..."
 
 #: includes/class-almgr-loan-manager.php:189
 msgid ""
@@ -2967,11 +3273,11 @@ msgstr "Hai già una richiesta in sospeso per questa risorsa."
 msgid "You already own this asset and cannot request it."
 msgstr "Sei già il proprietario di questa risorsa e non puoi richiederla."
 
-#: includes/class-almgr-autocomplete-manager.php:179
+#: includes/class-almgr-autocomplete-manager.php:180
 msgid "You do not have permission to access asset autocomplete."
 msgstr ""
-"Non hai l'autorizzazione per accedere al completamento automatico delle "
-"risorse."
+"Non hai il permesso di accedere all'autocompletamento delle risorse.Non hai "
+"l'autorizzazione per accedere al completamento automatico delle risorse."
 
 #: includes/class-almgr-rest-manager.php:228
 msgid "You do not have permission to access this resource."
@@ -2985,11 +3291,11 @@ msgstr "Non hai i permessi per approvare le richieste di prestito."
 msgid "You do not have permission to approve this request."
 msgstr "Non hai i permessi per approvare questa richiesta."
 
-#: includes/class-almgr-loan-manager.php:1519
+#: includes/class-almgr-loan-manager.php:1769
 msgid "You do not have permission to assign assets."
 msgstr "Non hai i permessi per assegnare le risorse."
 
-#: includes/class-almgr-loan-manager.php:1748
+#: includes/class-almgr-loan-manager.php:2135
 msgid "You do not have permission to change asset states."
 msgstr "Non hai i permessi per modificare gli stati delle risorse."
 
@@ -3005,22 +3311,26 @@ msgstr "Non hai i permessi per rifiutare questa richiesta."
 msgid "You do not have permission to request loans."
 msgstr "Non hai i permessi per richiedere prestiti."
 
-#: includes/class-almgr-loan-manager.php:2050
+#: includes/class-almgr-loan-manager.php:2502
 msgid "You do not have permission to restore asset states."
 msgstr "Non hai i permessi per ripristinare gli stati delle risorse."
+
+#: includes/class-almgr-frontend-manager.php:529
+msgid "You do not have permission to view asset history."
+msgstr "Non hai i permessi per visualizzare la cronologia delle risorse."
 
 #: includes/class-almgr-rest-manager.php:182
 #: includes/class-almgr-rest-manager.php:205
 msgid "You do not have permission to view assets."
 msgstr "Non hai i permessi per visualizzare le risorse."
 
-#: includes/class-almgr-plugin-manager.php:349
-#: includes/class-almgr-plugin-manager.php:361
-#: includes/class-almgr-plugin-manager.php:373
+#: includes/class-almgr-plugin-manager.php:351
+#: includes/class-almgr-plugin-manager.php:363
+#: includes/class-almgr-plugin-manager.php:375
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Non hai autorizzazioni sufficienti per accedere a questa pagina."
 
-#: templates/shortcodes/asset-view.php:316
+#: templates/shortcodes/asset-view.php:323
 msgid "You have already requested a loan for this asset."
 msgstr "Hai già richiesto un prestito per questa risorsa."
 
@@ -3029,18 +3339,42 @@ msgstr "Hai già richiesto un prestito per questa risorsa."
 msgid "You have reached the maximum number of active loans (%d)."
 msgstr "Hai raggiunto il numero massimo di prestiti attivi (%d)."
 
-#: includes/class-almgr-notification-manager.php:476
+#: templates/shortcodes/asset-view.php:390
+msgid "You will receive a copy at your registered email address."
+msgstr "Riceverai una copia all'indirizzo email registrato nel tuo account."
+
+#: templates/shortcodes/asset-view.php:403
+msgid "Your message:"
+msgstr "Il tuo messaggio:"
+
+#: plugin-config.php:142
+msgid ""
+"{SENDER_NAME} sent you a message about the asset \"{ASSET_TITLE}\":\n"
+"\n"
+"{MESSAGE}\n"
+"\n"
+"View the asset: {ASSET_URL}"
+msgstr ""
+"{SENDER_NAME} ti ha inviato un messaggio relativo alla risorsa "
+"\"{ASSET_TITLE}\":\n"
+"\n"
+"{MESSAGE}\n"
+"\n"
+"Visualizza la risorsa: {ASSET_URL}"
+
+#: includes/class-almgr-notification-manager.php:454
 msgid "—"
 msgstr "—"
 
-#: admin/almgr-settings-page.php:655
+#: admin/almgr-settings-page.php:771
 msgid "— Default (/asset/) —"
 msgstr "— Predefinita (/asset/) —"
 
-#: admin/almgr-settings-page.php:680
+#: admin/almgr-settings-page.php:800
 msgid "— Default (home) —"
 msgstr "— Predefinita (home) —"
 
-#: admin/almgr-settings-page.php:605 admin/almgr-settings-page.php:630
+#: admin/almgr-settings-page.php:675 admin/almgr-settings-page.php:709
+#: admin/almgr-settings-page.php:742
 msgid "— Not set —"
 msgstr "— Non impostata —"

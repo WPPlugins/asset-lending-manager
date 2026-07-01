@@ -135,18 +135,20 @@ class ALMGR_Plugin_Manager {
 	private function init_modules() {
 		if ( empty( $this->modules ) ) {
 			$settings      = new ALMGR_Settings_Manager();
+			$role          = new ALMGR_Role_Manager();
 			$loan          = new ALMGR_Loan_Manager( $settings );
 			$this->modules = array(
 				'settings'     => $settings,
-				'role'         => new ALMGR_Role_Manager(),
+				'role'         => $role,
 				'asset'        => new ALMGR_Asset_Manager(),
 				'loan'         => $loan,
-				'notification' => new ALMGR_Notification_Manager( $settings ),
+				'notification' => new ALMGR_Notification_Manager( $settings, $role ),
 				'frontend'     => new ALMGR_Frontend_Manager( $settings ),
 				'admin'        => new ALMGR_Admin_Manager(),
 				'tools'        => new ALMGR_Tools_Manager(),
 				'autocomplete' => new ALMGR_Autocomplete_Manager( $settings ),
 				'rest'         => new ALMGR_REST_Manager( $settings, $loan ),
+				'contact'      => new ALMGR_Contact_Manager( $settings, $role ),
 			);
 		}
 	}
@@ -433,9 +435,12 @@ class ALMGR_Plugin_Manager {
 				$changes['notifications.loan_request_operator_mode'] = $operator_mode;
 			}
 			// [A/O] fields.
-			$changes['notifications.loan_request']      = isset( $_POST['almgr_notifications_loan_request'] );
-			$changes['notifications.loan_decision']     = isset( $_POST['almgr_notifications_loan_decision'] );
-			$changes['notifications.loan_confirmation'] = isset( $_POST['almgr_notifications_loan_confirmation'] );
+			$changes['notifications.loan_request']  = isset( $_POST['almgr_notifications_loan_request'] );
+			$changes['notifications.loan_decision'] = isset( $_POST['almgr_notifications_loan_decision'] );
+			$changes['notifications.direct_assign'] = isset( $_POST['almgr_notifications_direct_assign'] );
+			// Contact form settings.
+			$changes['contact_form.enabled']            = isset( $_POST['almgr_contact_form_enabled'] );
+			$changes['contact_form.max_message_length'] = min( 2000, max( 50, absint( wp_unslash( $_POST['almgr_contact_form_max_length'] ?? 500 ) ) ) );
 		}
 
 		if ( 'loans' === $active_tab ) {
@@ -448,6 +453,7 @@ class ALMGR_Plugin_Manager {
 				$changes['loans.request_message_max_length']      = max( 0, absint( wp_unslash( $_POST['almgr_loans_request_message_max_length'] ?? 500 ) ) );
 				$changes['loans.rejection_message_max_length']    = max( 0, absint( wp_unslash( $_POST['almgr_loans_rejection_message_max_length'] ?? 500 ) ) );
 				$changes['loans.direct_assign_reason_max_length'] = max( 0, absint( wp_unslash( $_POST['almgr_loans_direct_assign_reason_max_length'] ?? 500 ) ) );
+				$changes['loans.change_state_notes_max_length']   = max( 0, absint( wp_unslash( $_POST['almgr_loans_change_state_notes_max_length'] ?? 500 ) ) );
 			}
 		}
 
@@ -485,19 +491,30 @@ class ALMGR_Plugin_Manager {
 			// [A/O] fields.
 			$changes['frontend.asset_list_per_page']  = min( 100, max( 1, absint( wp_unslash( $_POST['almgr_frontend_asset_list_per_page'] ?? ALMGR_ASSET_LIST_PER_PAGE ) ) ) );
 			$changes['frontend.default_filters_open'] = isset( $_POST['almgr_frontend_default_filters_open'] );
+			$changes['frontend.default_kit_filter']   = isset( $_POST['almgr_frontend_default_kit_filter'] );
 			// [A]-only fields.
 			if ( $is_admin ) {
-				$assets_page_id = max( 0, absint( wp_unslash( $_POST['almgr_frontend_assets_page_id'] ?? 0 ) ) );
-				if ( $assets_page_id > 0 && ! get_post( $assets_page_id ) ) {
-					$assets_page_id = (int) $this->modules['settings']->get( 'frontend.assets_page_id', 0 );
-				}
-				$changes['frontend.assets_page_id'] = $assets_page_id;
+				// Archive and detail page IDs are only configurable with block themes.
+				// In classic themes the fields are disabled — preserve existing values.
+				if ( wp_is_block_theme() ) {
+					$assets_page_id = max( 0, absint( wp_unslash( $_POST['almgr_frontend_assets_page_id'] ?? 0 ) ) );
+					if ( $assets_page_id > 0 && ! get_post( $assets_page_id ) ) {
+						$assets_page_id = (int) $this->modules['settings']->get( 'frontend.assets_page_id', 0 );
+					}
+					$changes['frontend.assets_page_id'] = $assets_page_id;
 
-				$asset_view_page_id = max( 0, absint( wp_unslash( $_POST['almgr_frontend_asset_view_page_id'] ?? 0 ) ) );
-				if ( $asset_view_page_id > 0 && ! get_post( $asset_view_page_id ) ) {
-					$asset_view_page_id = (int) $this->modules['settings']->get( 'frontend.asset_view_page_id', 0 );
+					$asset_view_page_id = max( 0, absint( wp_unslash( $_POST['almgr_frontend_asset_view_page_id'] ?? 0 ) ) );
+					if ( $asset_view_page_id > 0 && ! get_post( $asset_view_page_id ) ) {
+						$asset_view_page_id = (int) $this->modules['settings']->get( 'frontend.asset_view_page_id', 0 );
+					}
+					$changes['frontend.asset_view_page_id'] = $asset_view_page_id;
 				}
-				$changes['frontend.asset_view_page_id'] = $asset_view_page_id;
+
+				$asset_history_page_id = max( 0, absint( wp_unslash( $_POST['almgr_frontend_asset_history_page_id'] ?? 0 ) ) );
+				if ( $asset_history_page_id > 0 && ! get_post( $asset_history_page_id ) ) {
+					$asset_history_page_id = (int) $this->modules['settings']->get( 'frontend.asset_history_page_id', 0 );
+				}
+				$changes['frontend.asset_history_page_id'] = $asset_history_page_id;
 
 				$login_redirect_page_id = max( 0, absint( wp_unslash( $_POST['almgr_frontend_login_redirect_page_id'] ?? 0 ) ) );
 				if ( $login_redirect_page_id > 0 && ! get_post( $login_redirect_page_id ) ) {
@@ -553,6 +570,7 @@ class ALMGR_Plugin_Manager {
 				'canceled',
 				'direct_assign',
 				'direct_assign_to_prev_owner',
+				'contact_message',
 			);
 			foreach ( $types as $type ) {
 				$changes[ 'template.subject.' . $type ] = sanitize_text_field( wp_unslash( $_POST[ 'almgr_tpl_subject_' . $type ] ?? '' ) );

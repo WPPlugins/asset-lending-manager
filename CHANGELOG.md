@@ -8,6 +8,39 @@ This project uses [Semantic Versioning](http://semver.org/).
 
 TAGS: Added, Changed, Deprecated, Removed, Fixed, Security.
 
+## DESIDERATA 2.0.0
+1) Add a dashboard and user badge with: resources on loan, loans to be approved, and resources under maintenance (operator).
+2) Dedicated landing page for the plugin.
+
+## DESIDERATA 1.0.0
+1) Mass printing of all QR codes in A4 pages.
+4) Simple statistics page.
+5) Abilities for MCP server.
+
+
+## [0.3.0] - 2026-07-01
+### Added
+- Added asset history page.
+- Added unit tests: basic coverage for now.
+- Added integration: basic coverage for now.
+- Added e2e tests: covered only read only features for now.
+- Added feature to send e-mail messages to the owner of a resource.
+### Fixed
+- Kit transfer (loan approval and direct assignment) no longer overwrites components assigned to other users or in maintenance/retired state; excluded components are left untouched and reported to the operator with explicit reasons.
+- Kit state changes (maintenance, retired, force-return, restore) no longer affect components outside the kit's control; only components in a compatible state and with the expected owner are modified.
+- Component sent to maintenance no longer removed from parent kit(s); `_almgr_removed_from_kit_ids` is now written only on permanent retirement.
+- Restore from maintenance is now a state-only change; no kit re-attach is performed because the component was never removed.
+- ACF write return values now checked with read-back: failures inside transactions throw and trigger rollback; post-commit failures log a warning.
+- Operator AJAX handlers (direct assignment, state change, restore state) now reject non-published (draft/private/trash) assets, matching the existing guard on loan request submission.
+- Asset list search field renamed from `s` to `almgr_search` to avoid colliding with the WordPress-reserved global search query variable; `s` is still read as a fallback for previously bookmarked links.
+- Hardened the REST API active-loan-count query (`count_active_loans()`) to use `$wpdb->prepare()` with placeholders instead of an interpolated ID list.
+### Changed
+- Kit loan approval and direct assignment use a unified pre-computed transfer plan; the previous `$check_component_conflicts` bypass parameter has been removed.
+- Location field cleared only on kit and included components when an asset moves to on-loan.
+- Location field set only on kit and included components on operator-driven state changes.
+- Excluded and skipped components returned in AJAX response and shown as a warning notice after page redirect.
+- Changed the layout of the asset detail page, now is full height to improve readability.
+
 
 ## [0.2.3] - 2026-05-23
 ### Fixed

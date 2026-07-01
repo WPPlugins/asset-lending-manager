@@ -5,7 +5,7 @@
  * Description: Open-source tool to manage shared physical assets and loan workflows for associations, schools, libraries, laboratories, and any organization.
  * Requires at least: 6.2
  * Requires Plugins: advanced-custom-fields
- * Version:     0.2.3
+ * Version:     0.3.0
  * Author:      IoClaudio
  * Author URI:  https://www.claudiobattaglino.it
  * Text Domain: asset-lending-manager
@@ -35,6 +35,7 @@ require_once ALMGR_PLUGIN_DIR . 'includes/class-almgr-admin-manager.php';
 require_once ALMGR_PLUGIN_DIR . 'includes/class-almgr-tools-manager.php';
 require_once ALMGR_PLUGIN_DIR . 'includes/class-almgr-autocomplete-manager.php';
 require_once ALMGR_PLUGIN_DIR . 'includes/class-almgr-rest-manager.php';
+require_once ALMGR_PLUGIN_DIR . 'includes/class-almgr-contact-manager.php';
 
 // Get the singleton Plugin Manager.
 $almgr_plugin_manager = ALMGR_Plugin_Manager::get_instance();

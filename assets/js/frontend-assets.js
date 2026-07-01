@@ -144,10 +144,12 @@
 			filters.forEach(function(filterEl) {
 				var selects = filterEl.querySelectorAll('select');
 
-				// Auto-open filters if any filter is active
+				// Auto-open filters only when the user explicitly set a filter via URL.
+				// Values set server-side as defaults (not in URL) are excluded.
+				var urlParams = new URLSearchParams(window.location.search);
 				var hasActiveFilters = false;
 				selects.forEach(function(selectEl) {
-					if (selectEl.value !== '') {
+					if (selectEl.value !== '' && urlParams.get(selectEl.name)) {
 						hasActiveFilters = true;
 					}
 				});
@@ -402,6 +404,10 @@
 				})
 				.then(function(data) {
 					if (data.success) {
+						var excluded = data.data && data.data.excluded_components;
+						if (excluded && excluded.length) {
+							try { sessionStorage.setItem('almgr_excluded_notice', JSON.stringify(excluded)); } catch (e) {}
+						}
 						var currentUrl = window.location.href.split('?')[0];
 						window.location.href = currentUrl + '?almgr_action=direct_assign&almgr_status=success';
 					} else {
@@ -489,6 +495,10 @@
 					.then(function(response) { return response.json(); })
 					.then(function(data) {
 						if (data.success) {
+							var skipped = data.data && data.data.skipped_components;
+							if (skipped && skipped.length) {
+								try { sessionStorage.setItem('almgr_excluded_notice', JSON.stringify(skipped)); } catch (e) {}
+							}
 							var currentUrl = window.location.href.split('?')[0];
 							window.location.href = currentUrl + '?almgr_action=change_state&almgr_status=success&almgr_state=' + encodeURIComponent(targetState);
 						} else {
@@ -571,6 +581,10 @@
 					.then(function(response) { return response.json(); })
 					.then(function(data) {
 						if (data.success) {
+							var skipped = data.data && data.data.skipped_components;
+							if (skipped && skipped.length) {
+								try { sessionStorage.setItem('almgr_excluded_notice', JSON.stringify(skipped)); } catch (e) {}
+							}
 							var currentUrl = window.location.href.split('?')[0];
 							window.location.href = currentUrl + '?almgr_action=restore_state&almgr_status=success';
 						} else {
@@ -805,7 +819,10 @@
 			})
 			.then(function(data) {
 				if (data.success) {
-
+					var excluded = data.data && data.data.excluded_components;
+					if (excluded && excluded.length) {
+						try { sessionStorage.setItem('almgr_excluded_notice', JSON.stringify(excluded)); } catch (e) {}
+					}
 					// Reload page with success message
 					var currentUrl = window.location.href.split('?')[0];
 					window.location.href = currentUrl + '?almgr_action=approve&almgr_status=success';
@@ -1182,6 +1199,7 @@
 
 			if (message) {
 				this.showGlobalMessage(message, messageType);
+				this.showExcludedNotice();
 
 				// Clean URL (remove query parameters)
 				var cleanUrl = window.location.href.split('?')[0];
@@ -1288,6 +1306,7 @@
 			}
 
 			btn.addEventListener('click', function() {
+				var scanDest   = btn.getAttribute('data-scan-dest') || '';
 				var overlay    = document.createElement('div');
 				var inner      = document.createElement('div');
 				var video      = document.createElement('video');
@@ -1391,7 +1410,12 @@
 										var parsed  = new URL(decoded);
 										if (parsed.origin === window.location.origin && parsed.searchParams.has('almgr_scan')) {
 											stopScanner();
-											window.location.href = decoded;
+											if (scanDest) {
+												parsed.searchParams.set('almgr_dest', scanDest);
+												window.location.href = parsed.toString();
+											} else {
+												window.location.href = decoded;
+											}
 											return;
 										}
 										// Non-ALMGR or foreign-origin QR: ignore and keep scanning.
@@ -1469,6 +1493,50 @@
 					}, 300);
 				}
 			}, 5000);
+		},
+
+		/**
+		 * Show a warning notice listing kit components excluded from the last transfer.
+		 *
+		 * Reads excluded component data stored in sessionStorage before the page
+		 * redirect and inserts a dismissible notice below the main result message.
+		 * Clears sessionStorage immediately so the notice appears only once.
+		 */
+		showExcludedNotice: function() {
+			var stored;
+			try {
+				stored = sessionStorage.getItem('almgr_excluded_notice');
+				sessionStorage.removeItem('almgr_excluded_notice');
+			} catch (e) {
+				return;
+			}
+			if (!stored) return;
+
+			var excluded;
+			try {
+				excluded = JSON.parse(stored);
+			} catch (e) {
+				return;
+			}
+			if (!Array.isArray(excluded) || !excluded.length) return;
+
+			var items = excluded.map(function(c) {
+				return c.title + ' (' + c.reason_label + ')';
+			});
+
+			var noticeEl = document.createElement('div');
+			noticeEl.className = 'almgr-notice almgr-notice--warning';
+			noticeEl.setAttribute('role', 'status');
+			noticeEl.textContent = __( 'Some kit components were not transferred:', 'asset-lending-manager' ) + ' ' + items.join(', ') + '.';
+
+			// Insert right after the main result message, or at the top of the content area.
+			var anchor = document.querySelector('.almgr-global-message');
+			if (anchor && anchor.parentNode) {
+				anchor.insertAdjacentElement('afterend', noticeEl);
+			} else {
+				var content = document.querySelector('.almgr-asset-detail') || document.querySelector('.entry-content') || document.body;
+				content.insertBefore(noticeEl, content.firstChild);
+			}
 		},
 
 		/**

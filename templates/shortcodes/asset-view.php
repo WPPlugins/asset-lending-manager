@@ -24,6 +24,7 @@ $almgr_settings                 = ALMGR_Plugin_Manager::get_instance()->get_modu
 $almgr_loan_requests_enabled    = (bool) $almgr_settings->get( 'loans.loan_requests_enabled', true );
 $almgr_request_message_max      = (int) $almgr_settings->get( 'loans.request_message_max_length', 500 );
 $almgr_rejection_message_max    = (int) $almgr_settings->get( 'loans.rejection_message_max_length', 500 );
+$almgr_direct_assign_enabled    = (bool) $almgr_settings->get( 'direct_assign.enabled', true );
 $almgr_direct_assign_reason_max = (int) $almgr_settings->get( 'loans.direct_assign_reason_max_length', 500 );
 $almgr_change_state_notes_max   = (int) $almgr_settings->get( 'loans.change_state_notes_max_length', 500 );
 $almgr_asset_location           = (string) ALMGR_ACF_Asset_Adapter::get_custom_field( 'almgr_location', $almgr_asset_id );
@@ -362,7 +363,70 @@ if ( has_post_thumbnail( $almgr_asset_id ) ) {
 		</section>
 	<?php endif; ?>
 
-	<!-- VI section: Loan requests (hidden for maintenance/retired assets and when loan requests are disabled) -->
+	<!-- VI section: Contact form (logged-in users with view permission, when feature is enabled) -->
+	<?php
+	$almgr_contact_settings = ALMGR_Plugin_Manager::get_instance()->get_module( 'settings' );
+	$almgr_contact_enabled  = (bool) $almgr_contact_settings->get( 'contact_form.enabled', true );
+	$almgr_contact_max      = (int) $almgr_contact_settings->get( 'contact_form.max_message_length', 500 );
+	$almgr_contact_role     = ALMGR_Plugin_Manager::get_instance()->get_module( 'role' );
+	if ( $almgr_contact_enabled && ! $almgr_is_current_owner && $almgr_contact_role->current_user_can_contact_resource() ) :
+		?>
+	<section class="almgr-asset-view__contact" aria-label="<?php esc_attr_e( 'Contact current owner', 'asset-lending-manager' ); ?>">
+		<details class="almgr-collapsible almgr-collapsible--contact">
+			<summary class="almgr-collapsible__summary">
+				<span class="almgr-collapsible__title" role="heading" aria-level="2">
+					<?php esc_html_e( 'Contact current owner', 'asset-lending-manager' ); ?>
+				</span>
+				<span class="almgr-collapsible__hint" aria-hidden="true">
+					<?php esc_html_e( 'Open/Close', 'asset-lending-manager' ); ?>
+				</span>
+			</summary>
+			<div class="almgr-collapsible__body">
+				<form id="almgr-contact-form" class="almgr-loan-form" novalidate>
+					<?php wp_nonce_field( 'almgr_contact_nonce', 'almgr_contact_nonce_field' ); ?>
+					<input type="hidden" name="asset_id" value="<?php echo esc_attr( $almgr_asset_id ); ?>">
+					<ul class="almgr-contact-info description">
+						<li><?php esc_html_e( 'The message will be delivered by email.', 'asset-lending-manager' ); ?></li>
+						<li><?php esc_html_e( 'You will receive a copy at your registered email address.', 'asset-lending-manager' ); ?></li>
+						<li>
+							<?php
+							printf(
+								/* translators: %s: name of the loan request section. */
+								esc_html__( 'Sending a message does not initiate a loan request. To request a loan, use the "%s" section.', 'asset-lending-manager' ),
+								esc_html__( 'Request loan', 'asset-lending-manager' )
+							);
+							?>
+						</li>
+					</ul>
+					<div class="almgr-form-field">
+						<label for="almgr-contact-message">
+							<?php esc_html_e( 'Your message:', 'asset-lending-manager' ); ?>
+						</label>
+						<textarea
+							id="almgr-contact-message"
+							name="message"
+							rows="4"
+							maxlength="<?php echo esc_attr( $almgr_contact_max ); ?>"
+							placeholder="<?php esc_attr_e( 'Write your message...', 'asset-lending-manager' ); ?>"
+							aria-describedby="almgr-contact-char-count"
+							aria-required="true"
+							required
+						></textarea>
+						<div class="almgr-char-count" id="almgr-contact-char-count">0 / <?php echo esc_html( $almgr_contact_max ); ?></div>
+					</div>
+					<div class="almgr-form-actions">
+						<button type="submit" class="almgr-button almgr-button--primary">
+							<?php esc_html_e( 'Send message', 'asset-lending-manager' ); ?>
+						</button>
+					</div>
+					<div id="almgr-contact-response" class="almgr-response-message" role="status" aria-live="polite" style="display:none;"></div>
+				</form>
+			</div>
+		</details>
+	</section>
+	<?php endif; ?>
+
+	<!-- VIII section: Loan requests (hidden for maintenance/retired assets and when loan requests are disabled) -->
 	<?php
 	if (
 				$almgr_loan_requests_enabled &&
@@ -505,8 +569,8 @@ if ( has_post_thumbnail( $almgr_asset_id ) ) {
 	}
 	?>
 
-	<!-- VII section: Direct assignment (operator only, hidden for maintenance/retired assets) -->
-	<?php if ( $almgr_is_operator && ! in_array( $almgr_state_slug, array( 'maintenance', 'retired' ), true ) ) : ?>
+	<!-- IX section: Direct assignment (operator only, hidden for maintenance/retired assets) -->
+	<?php if ( $almgr_is_operator && $almgr_direct_assign_enabled && ! in_array( $almgr_state_slug, array( 'maintenance', 'retired' ), true ) ) : ?>
 	<section class="almgr-asset-view__direct-assign" aria-label="<?php esc_attr_e( 'Direct assignment', 'asset-lending-manager' ); ?>">
 		<details class="almgr-collapsible almgr-collapsible--directassign">
 			<summary class="almgr-collapsible__summary">
@@ -571,7 +635,7 @@ if ( has_post_thumbnail( $almgr_asset_id ) ) {
 	</section>
 	<?php endif; ?>
 
-	<!-- VIII section: Asset state management (operator only) -->
+	<!-- X section: Asset state management (operator only) -->
 	<?php if ( $almgr_is_operator ) : ?>
 		<section class="almgr-asset-view__change-state" aria-label="<?php esc_attr_e( 'Asset state management', 'asset-lending-manager' ); ?>">
 			<details class="almgr-collapsible almgr-collapsible--changestate">
@@ -703,7 +767,7 @@ if ( has_post_thumbnail( $almgr_asset_id ) ) {
 		</section>
 	<?php endif; ?>
 
-	<!-- IX section: Loan history -->
+	<!-- XI section: Loan history -->
 	<?php if ( is_user_logged_in() && current_user_can( ALMGR_EDIT_ASSET ) ) : ?>
 		<section class="almgr-asset-view__loan-history" aria-label="<?php esc_attr_e( 'Loan history', 'asset-lending-manager' ); ?>">
 			<details class="almgr-collapsible almgr-collapsible--history">
@@ -719,30 +783,20 @@ if ( has_post_thumbnail( $almgr_asset_id ) ) {
 				<div class="almgr-collapsible__body">
 					<?php
 					// Get loan history for this asset.
-					$almgr_history            = $almgr_loan_manager->get_asset_history( $almgr_asset_id, $almgr_current_user_id );
-					$almgr_history_user_names = array();
-					$almgr_history_user_ids   = array();
+					$almgr_history              = $almgr_loan_manager->get_asset_history( $almgr_asset_id, $almgr_current_user_id );
+					$almgr_history_total        = $almgr_loan_manager->count_asset_history( $almgr_asset_id );
+					$almgr_history_page_id      = (int) $almgr_settings->get( 'frontend.asset_history_page_id', 0 );
+					$almgr_history_page_url     = $almgr_history_page_id > 0 ? get_permalink( $almgr_history_page_id ) : '';
+					$almgr_history_full_url     = '';
+					$almgr_history_caption      = __( 'Recent loan history entries for this asset', 'asset-lending-manager' );
+					$almgr_history_partial_path = trailingslashit( ALMGR_PLUGIN_DIR ) . 'templates/shortcodes/partials/asset-history-table.php';
 
-					foreach ( $almgr_history as $almgr_entry ) {
-						$almgr_requester_id = absint( $almgr_entry->requester_id );
-						$almgr_changed_by   = absint( $almgr_entry->changed_by );
-
-						if ( $almgr_requester_id > 0 ) {
-							$almgr_history_user_ids[] = $almgr_requester_id;
-						}
-						if ( $almgr_changed_by > 0 ) {
-							$almgr_history_user_ids[] = $almgr_changed_by;
-						}
-					}
-					$almgr_history_user_ids = array_unique( $almgr_history_user_ids );
-					if ( ! empty( $almgr_history_user_ids ) ) {
-						cache_users( $almgr_history_user_ids );
-						foreach ( $almgr_history_user_ids as $almgr_history_user_id ) {
-							$almgr_history_user_data = get_userdata( $almgr_history_user_id );
-							if ( $almgr_history_user_data ) {
-								$almgr_history_user_names[ $almgr_history_user_id ] = $almgr_history_user_data->display_name;
-							}
-						}
+					if ( $almgr_history_page_url ) {
+						$almgr_history_full_url = add_query_arg(
+							'almgr_asset_id',
+							$almgr_asset_id,
+							$almgr_history_page_url
+						);
 					}
 					?>
 
@@ -751,86 +805,22 @@ if ( has_post_thumbnail( $almgr_asset_id ) ) {
 							<strong><?php esc_html_e( 'Note:', 'asset-lending-manager' ); ?></strong>
 							<?php esc_html_e( 'Showing the last 10 loan history entries for this asset.', 'asset-lending-manager' ); ?>
 						</div>
-
-							<table class="almgr-history-table almgr-responsive-table">
-							<caption class="screen-reader-text">
-								<?php esc_html_e( 'Recent loan history entries for this asset', 'asset-lending-manager' ); ?>
-							</caption>
-							<thead role="rowgroup">
-								<tr role="row">
-									<th scope="col" role="columnheader"><?php esc_html_e( 'Recipient', 'asset-lending-manager' ); ?></th>
-									<th scope="col" role="columnheader"><?php esc_html_e( 'Changed by', 'asset-lending-manager' ); ?></th>
-									<th scope="col" role="columnheader"><?php esc_html_e( 'Request Date', 'asset-lending-manager' ); ?></th>
-									<th scope="col" role="columnheader"><?php esc_html_e( 'Status', 'asset-lending-manager' ); ?></th>
-									<th scope="col" role="columnheader"><?php esc_html_e( 'Message', 'asset-lending-manager' ); ?></th>
-								</tr>
-							</thead>
-							<tbody role="rowgroup">
-								<?php foreach ( $almgr_history as $almgr_entry ) : ?>
+						<?php if ( file_exists( $almgr_history_partial_path ) ) : ?>
+							<?php include $almgr_history_partial_path; ?>
+						<?php endif; ?>
+						<?php if ( $almgr_history_total > 10 && ! empty( $almgr_history_full_url ) ) : ?>
+							<p class="almgr-history-more">
+								<a href="<?php echo esc_url( $almgr_history_full_url ); ?>" class="almgr-link">
 									<?php
-										$almgr_requester_id    = absint( $almgr_entry->requester_id );
-										$almgr_changed_by_id   = absint( $almgr_entry->changed_by );
-										$almgr_requester_name  = isset( $almgr_history_user_names[ $almgr_requester_id ] )
-											? $almgr_history_user_names[ $almgr_requester_id ]
-											: __( 'Unknown', 'asset-lending-manager' );
-										$almgr_changed_by_name = isset( $almgr_history_user_names[ $almgr_changed_by_id ] )
-											? $almgr_history_user_names[ $almgr_changed_by_id ]
-											: __( 'System', 'asset-lending-manager' );
-									// Format dates.
-									$almgr_request_date = isset( $almgr_entry->changed_at ) ? mysql2date( 'd/m/Y', $almgr_entry->changed_at ) : '-';
-									// Get status.
-									$almgr_entry_status = $almgr_entry->status;
-									// Status labels and CSS classes.
-									$almgr_loan_labels  = almgr_get_loan_status_labels();
-									$almgr_status_label = $almgr_loan_labels[ $almgr_entry_status ] ?? $almgr_entry_status;
-									$almgr_status_class = 'almgr-status--' . $almgr_entry_status;
-
-									// Handle message (truncate for display, full in expandable details).
-									$almgr_full_message     = sanitize_text_field( (string) $almgr_entry->message );
-									$almgr_has_long_message = mb_strlen( $almgr_full_message ) > 80;
-									$almgr_short_message    = $almgr_has_long_message
-										? mb_substr( $almgr_full_message, 0, 80 ) . '...'
-										: $almgr_full_message;
+									printf(
+										/* translators: %d: total number of history entries. */
+										esc_html__( 'View full history (%d entries)', 'asset-lending-manager' ),
+										(int) $almgr_history_total
+									);
 									?>
-									<tr class="almgr-history-row" role="row">
-										<td class="almgr-history-requester" role="cell" data-label="<?php esc_attr_e( 'Recipient', 'asset-lending-manager' ); ?>">
-											<?php echo esc_html( $almgr_requester_name ); ?>
-										</td>
-										<td class="almgr-history-changed-by" role="cell" data-label="<?php esc_attr_e( 'Changed by', 'asset-lending-manager' ); ?>">
-											<?php echo esc_html( $almgr_changed_by_name ); ?>
-										</td>
-										<td class="almgr-history-request-date" role="cell" data-label="<?php esc_attr_e( 'Request Date', 'asset-lending-manager' ); ?>">
-											<?php echo esc_html( $almgr_request_date ); ?>
-										</td>
-										<td class="almgr-history-status" role="cell" data-label="<?php esc_attr_e( 'Status', 'asset-lending-manager' ); ?>">
-											<span class="almgr-status-badge <?php echo esc_attr( $almgr_status_class ); ?>">
-												<?php echo esc_html( $almgr_status_label ); ?>
-											</span>
-										</td>
-											<td class="almgr-history-message" role="cell" data-label="<?php esc_attr_e( 'Message', 'asset-lending-manager' ); ?>">
-												<p class="almgr-message-preview">
-													<?php echo esc_html( $almgr_short_message ); ?>
-												</p>
-												<?php if ( $almgr_has_long_message ) : ?>
-													<details class="almgr-message-details">
-														<summary class="almgr-message-toggle">
-															<span class="almgr-message-toggle-open">
-																<?php esc_html_e( 'Read details', 'asset-lending-manager' ); ?>
-															</span>
-															<span class="almgr-message-toggle-close">
-																<?php esc_html_e( 'Close message', 'asset-lending-manager' ); ?>
-															</span>
-														</summary>
-														<div class="almgr-message-full">
-															<?php echo esc_html( $almgr_full_message ); ?>
-														</div>
-													</details>
-												<?php endif; ?>
-											</td>
-									</tr>
-								<?php endforeach; ?>
-							</tbody>
-						</table>
+								</a>
+							</p>
+						<?php endif; ?>
 					<?php else : ?>
 						<p class="almgr-history-empty almgr-muted">
 							<?php esc_html_e( 'No loan history available for this asset.', 'asset-lending-manager' ); ?>
@@ -840,5 +830,19 @@ if ( has_post_thumbnail( $almgr_asset_id ) ) {
 			</details>
 		</section>
 	<?php endif; ?>
+
+<?php
+$almgr_list_page_id  = (int) $almgr_settings->get( 'frontend.assets_page_id', 0 );
+$almgr_list_page_url = $almgr_list_page_id > 0
+	? get_permalink( $almgr_list_page_id )
+	: get_post_type_archive_link( ALMGR_ASSET_CPT_SLUG );
+if ( $almgr_list_page_url ) :
+	?>
+	<p class="almgr-asset-view__back">
+		<a href="<?php echo esc_url( $almgr_list_page_url ); ?>" class="almgr-link">
+			&larr; <?php esc_html_e( 'Back to asset list', 'asset-lending-manager' ); ?>
+		</a>
+	</p>
+<?php endif; ?>
 
 </article>

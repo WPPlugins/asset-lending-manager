@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Define constants.
-define( 'ALMGR_VERSION', '0.2.3' );
+define( 'ALMGR_VERSION', '0.3.0' );
 define( 'ALMGR_PLUGIN_FILE', __FILE__ );
 define( 'ALMGR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ALMGR_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -47,15 +47,25 @@ define(
 );
 
 // Roles and permissions.
-define( 'ALMGR_MEMBER_ROLE', 'almgr_member' );
-define( 'ALMGR_OPERATOR_ROLE', 'almgr_operator' );
+if ( ! defined( 'ALMGR_MEMBER_ROLE' ) ) {
+	define( 'ALMGR_MEMBER_ROLE', 'almgr_member' );
+}
+if ( ! defined( 'ALMGR_OPERATOR_ROLE' ) ) {
+	define( 'ALMGR_OPERATOR_ROLE', 'almgr_operator' );
+}
 
 // Autocomplete.
-define( 'ALMGR_AUTOCOMPLETE_MAX_RESULTS', 5 );
-define( 'ALMGR_AUTOCOMPLETE_DESC_LENGTH', 20 );
+if ( ! defined( 'ALMGR_AUTOCOMPLETE_MAX_RESULTS' ) ) {
+	define( 'ALMGR_AUTOCOMPLETE_MAX_RESULTS', 5 );
+}
+if ( ! defined( 'ALMGR_AUTOCOMPLETE_DESC_LENGTH' ) ) {
+	define( 'ALMGR_AUTOCOMPLETE_DESC_LENGTH', 20 );
+}
 
 // Asset list.
-define( 'ALMGR_ASSET_LIST_PER_PAGE', 12 );
+if ( ! defined( 'ALMGR_ASSET_LIST_PER_PAGE' ) ) {
+	define( 'ALMGR_ASSET_LIST_PER_PAGE', 12 );
+}
 
 // QR print label.
 define( 'ALMGR_QR_LABEL_TITLE_MAX_LENGTH', 30 );
@@ -64,7 +74,9 @@ define( 'ALMGR_QR_LABEL_TITLE_MAX_LENGTH', 30 );
 // ALMGR_ASSET_CODE_PREFIX is the alphanumeric prefix used to build the human-readable asset code
 // displayed in the frontend detail view (e.g. "ALMGR-00000045").
 // ALMGR_ASSET_CODE_FORMAT is the sprintf format: %s = prefix, %08d = ID zero-padded to 8 digits.
-define( 'ALMGR_ASSET_CODE_PREFIX', 'ALMGR' );
+if ( ! defined( 'ALMGR_ASSET_CODE_PREFIX' ) ) {
+	define( 'ALMGR_ASSET_CODE_PREFIX', 'ALMGR' );
+}
 define( 'ALMGR_ASSET_CODE_FORMAT', '%s-%08d' );
 
 // Email notifications — sender configuration.
@@ -92,6 +104,7 @@ function almgr_get_email_templates() {
 			'direct_assign'               => __( '[ALM] Asset assigned to you: {ASSET_TITLE}', 'asset-lending-manager' ),
 			'direct_assign_to_prev_owner' => __( '[ALM] Asset reassigned: {ASSET_TITLE}', 'asset-lending-manager' ),
 			'force_return'                => __( '[ALM] Asset returned: {ASSET_TITLE}', 'asset-lending-manager' ),
+			'contact_message'             => __( '[ALM] Message from {SENDER_NAME} about {ASSET_TITLE}', 'asset-lending-manager' ),
 		),
 		'body'    => array(
 			'request_to_requester'        => __(
@@ -124,6 +137,10 @@ function almgr_get_email_templates() {
 			),
 			'force_return'                => __(
 				"Hello {BORROWER_NAME},\n\nThe loan for \"{ASSET_TITLE}\" has been closed by the operator {ACTOR_NAME}.\n\nNotes: {NOTES}\n\nView asset: {ASSET_URL}\n\n-- ALM",
+				'asset-lending-manager'
+			),
+			'contact_message'             => __(
+				"{SENDER_NAME} sent you a message about the asset \"{ASSET_TITLE}\":\n\n{MESSAGE}\n\nView the asset: {ASSET_URL}",
 				'asset-lending-manager'
 			),
 		),
@@ -286,9 +303,11 @@ function almgr_get_allowed_html() {
 			'style'             => true,
 		),
 		'select'   => array(
-			'id'    => true,
-			'name'  => true,
-			'class' => true,
+			'id'       => true,
+			'name'     => true,
+			'class'    => true,
+			'form'     => true,
+			'onchange' => true,
 		),
 		'option'   => array(
 			'value'    => true,
@@ -313,6 +332,7 @@ function almgr_get_allowed_html() {
 			'data-request-id'   => true,
 			'data-asset-id'     => true,
 			'data-target-state' => true,
+			'data-scan-dest'    => true,
 			'style'             => true,
 		),
 	);
