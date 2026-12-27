@@ -46,7 +46,7 @@
 		}
 
 		/**
-		 * Escape text for safe HTML output.
+		 * Escape text for safe HTML output, including double-quoted attributes.
 		 *
 		 * @param {string} text Text to escape.
 		 * @return {string}
@@ -54,7 +54,7 @@
 		function escapeHtml(text) {
 			var div = document.createElement('div');
 			div.textContent = text;
-			return div.innerHTML;
+			return div.innerHTML.replace(/"/g, '&quot;');
 		}
 
 		/**
@@ -113,15 +113,16 @@
 			var html = '';
 
 			items.forEach(function(item) {
-				html += '<div class="almgr-autocomplete-item" data-id="' + escapeHtml(String(item.id)) + '" data-title="' + escapeHtml(item.title) + '">';
-				if (widget.mode === 'navigate' && item.permalink) {
-					html += '<div class="almgr-autocomplete-title"><a href="' + escapeHtml(item.permalink) + '"><strong>' + escapeHtml(item.title) + '</strong></a></div>';
-				} else {
-					html += '<div class="almgr-autocomplete-title"><strong>' + escapeHtml(item.title) + '</strong></div>';
-				}
+				// In navigation mode the whole result is a link; otherwise it is a selectable item.
+				var isLink = widget.mode === 'navigate' && item.permalink;
+				var tagName = isLink ? 'a' : 'div';
+				var href = isLink ? ' href="' + escapeHtml(item.permalink) + '"' : '';
+
+				html += '<' + tagName + href + ' class="almgr-autocomplete-item" data-id="' + escapeHtml(String(item.id)) + '" data-title="' + escapeHtml(item.title) + '">';
+				html += '<div class="almgr-autocomplete-title"><strong>' + escapeHtml(item.title) + '</strong></div>';
 				html += '<div class="almgr-autocomplete-description">' + escapeHtml(item.description || '') + '</div>';
 				html += '<div class="almgr-autocomplete-meta"><strong>' + escapeHtml(item.structure || '') + '</strong> - <em>' + escapeHtml(item.type || '') + '</em></div>';
-				html += '</div>';
+				html += '</' + tagName + '>';
 			});
 
 			dropdown.innerHTML = html;
